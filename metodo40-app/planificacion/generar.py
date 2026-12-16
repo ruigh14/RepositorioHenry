@@ -21,15 +21,18 @@ RUT = {
       "B": [["sentadilla_sumo", "renegade_row"], ["elevacion_cadera_cajon", "flexiones"], ["vuelo_posterior", "curl_biceps", "press_pallof"]],
       "C": [["sentadilla_copa", "push_press"], ["swing", "remo_unilateral"], ["fondos_banco", "bicho_alt", "plancha_lateral"]]},
  },
- "gimnasio": {
-  1: {"A": [["sentadilla_barra", "press_plano"], ["remo_polea_baja", "curl_isquio"], ["elevaciones_laterales", "biceps_polea", "plancha_frontal"]],
-      "B": [["peso_muerto_barra", "press_45_barra"], ["hack", "jalones"], ["ext_cuadriceps", "face_pull", "press_frances"]],
-      "C": [["prensa", "press_militar_maquina"], ["pm_rumano_maquina", "remo_45_barra"], ["triceps_soga", "biceps_martillo", "bicho_muerto_disco"]]},
-  2: {"A": [["hack", "press_45_barra"], ["jalones", "curl_isquio"], ["face_pull", "triceps_soga", "press_pallof"]],
-      "B": [["pm_rumano_maquina", "press_plano"], ["prensa", "remo_polea_baja"], ["elevaciones_laterales", "biceps_martillo", "plancha_lateral"]],
-      "C": [["sentadilla_barra", "press_militar_maquina"], ["peso_muerto_barra", "remo_45_barra"], ["ext_cuadriceps", "press_frances", "bicho_muerto_disco"]]},
+ "gimnasio": {   # como Nacho en Harbiz: A Tren superior · B Tren inferior · C Full body
+  1: {"A": [["press_plano", "elevaciones_laterales", "curl_biceps"], ["jalones", "triceps_soga", "face_pull"], ["press_frances", "biceps_polea"]],
+      "B": [["sentadilla_barra", "pm_rumano_maquina", "ext_cuadriceps"], ["elevacion_cadera_cajon", "curl_isquio", "plancha_frontal"], ["prensa", "bicho_muerto_disco"]],
+      "C": [["sentadilla_copa", "remo_polea_baja", "mountain"], ["press_45_barra", "elevacion_cadera_cajon", "fondos_banco", "plancha_lateral"], ["biceps_martillo", "press_pallof"]]},
+  2: {"A": [["press_45_barra", "elevaciones_laterales", "biceps_martillo"], ["remo_45_barra", "triceps_soga", "face_pull"], ["press_militar_maquina", "biceps_polea"]],
+      "B": [["peso_muerto_barra", "hack", "ext_cuadriceps"], ["puente_peso", "curl_isquio", "plancha_frontal"], ["prensa", "bicho_alt"]],
+      "C": [["sentadilla_barra", "jalones", "mountain"], ["press_plano", "pm_rumano_maquina", "press_frances", "plancha_lateral"], ["curl_biceps", "press_pallof"]]},
  },
 }
+NOMBRE_RUT = {"casa": {"A": "Cuerpo completo A", "B": "Cuerpo completo B", "C": "Cuerpo completo C"},
+              "gimnasio": {"A": "Tren superior", "B": "Tren inferior", "C": "Full body"}}
+
 
 # Periodización ondulada semanal en todos los objetivos: semanas 1, 2 y 3 aumentan (la 3 es la más intensa);
 # la 4 es descarga: carga y repeticiones 15 % por debajo de la semana 1.
@@ -92,22 +95,23 @@ OBJETIVOS = {
 
 
 def semanas(series, reps, rir):
-    """Ondulada: 1 y 2 suben, la 3 es la más intensa (+1 serie en el central 1), la 4 = semana 1 con 15 % menos de carga y volumen."""
-    r4 = max(1, round(int(reps[0]) * 0.85))   # repeticiones de la semana 1 −15 %
+    """Doble progresión con RIR (como Nacho en Harbiz): los ejercicios del mes no cambian, cambia la dosis.
+    Básico (1.er ejercicio de cada parte central) y accesorios: semana 1 rango con RIR alto, semana 2 tope del rango,
+    semana 3 tope del rango con más peso y RIR más bajo; semana 4 descarga: 15 % menos de peso y repeticiones."""
+    bl, bh, al, ah = reps[2], reps[1], reps[1], reps[0]   # rango del básico y de los accesorios
+    r4 = lambda x: str(max(1, round(int(x) * 0.85)))
     return [
-        {"semana": 1, "series": series, "reps": reps[0], "rir": rir[0], "carga": "base", "nota": "Base del mes"},
-        {"semana": 2, "series": series, "reps": reps[1], "rir": rir[1], "carga": "sube", "nota": "Menos repeticiones, más peso"},
-        {"semana": 3, "series": series, "series_central_1": series + 1, "reps": reps[2], "rir": rir[2], "carga": "la más alta",
-         "nota": "La semana más intensa: +1 serie en el central 1"},
-        {"semana": 4, "series": series, "reps": str(r4), "rir": "4", "carga": "15 % menos que la semana 1",
-         "nota": "Descarga: carga y volumen 15 % por debajo de la semana 1"},
+        {"semana": 1, "series": series, "basico": f"{bl}-{bh}", "accesorio": al, "rir": rir[0], "nota": "Arrancá con un peso que te deje el RIR indicado"},
+        {"semana": 2, "series": series, "basico": bh, "accesorio": f"{al}-{ah}", "rir": rir[1], "nota": "Mismo peso, más repeticiones"},
+        {"semana": 3, "series": series, "basico": bh, "accesorio": ah, "rir": rir[2], "nota": "Subí el peso: la semana más intensa del mes"},
+        {"semana": 4, "series": series, "basico": r4(bh), "accesorio": r4(al), "rir": "4", "nota": "Descarga: 15 % menos de peso y de repeticiones"},
     ]
 
 
 NIVEL = {  # ajustes por nivel (por años de entrenamiento continuo)
- "basico": {"centrales": 2, "series": -1, "rir": "+1", "duracion": "40-45 min"},
- "intermedio": {"centrales": 3, "series": 0, "rir": "0", "duracion": "50-60 min"},
- "avanzado": {"centrales": 3, "series": 1, "rir": "0", "duracion": "50-60 min"},
+ "basico": {"centrales": 2, "series": 0, "rir": "+1", "duracion": "40 min"},
+ "intermedio": {"centrales": 3, "series": 0, "rir": "0", "duracion": "60 min"},
+ "avanzado": {"centrales": 3, "series": 1, "rir": "0", "duracion": "60 min"},
 }
 
 # Dolores: el usuario marca la zona → rutina sin impacto, nivel básico y estos cambios.
@@ -147,28 +151,31 @@ def plan(oid):
     nombre, MESES, extra = OBJETIVOS[oid]
     meses = []
     for m, fase, obj, var, series, reps, rir, desc in MESES:
+        series = 4 if m == 1 else 3                                   # Nacho: 3 series fijas, 4 en la adaptación
+        pesado = int(reps[2]) <= 5
         meses.append({"mes": m, "fase": fase, "objetivo": obj, "variante": var,
-                      "descanso": {"central_1": desc, "resto": "45 s" if oid == "bajar" else "60 s"},
+                      "descanso": {"ejercicio": "90 s" if pesado else ("30 s" if oid == "bajar" else "50 s"), "parte": "2 min"},
+                      "nombres": NOMBRE_RUT,
                       "extra": extra(m) if extra else None,
                       "semanas": semanas(series, reps, rir),
                       "rutinas": {lugar: {r: {"entrada_en_calor": [ej(i) for i in CALOR],
                                               "centrales": [[ej(i) for i in b] for b in bloques],
                                               "elongacion": [ej(i) for i in ELONG]}
                                           for r, bloques in RUT[lugar][var].items()} for lugar in RUT}})
-    return {"objetivo": oid, "nombre": nombre, "rotacion": "A → B → C; si entrena más días vuelve a A",
-            "frecuencia": "2 a 3 por semana", "niveles": NIVEL, "dolores": {l: dolores(l) for l in RUT}, "meses": meses}
+    return {"objetivo": oid, "nombre": nombre, "rotacion": "3 días: A → B → C (gimnasio: tren superior, tren inferior, full body); 2 días: A → B. Si entrena más días sigue la rotación",
+            "frecuencia": "2 a 3 por semana", "cardio_dias_libres": ["Caminar al menos 30 minutos a buen ritmo", "Subir escaleras: 3 a 4 series de 10 a 15 escalones"], "niveles": NIVEL, "dolores": {l: dolores(l) for l in RUT}, "meses": meses}
 
 
 def md(p):
     L = [f"# {p['nombre']} · planificación de 12 meses", "",
-         "Cada sesión: **entrada en calor** (5 ejercicios × 40 s) → **central 1, 2, 3** → **elongación** (6 posturas × 30 s).",
+         "Cada sesión (como en Harbiz): **entrada en calor** aeróbica 5-10 min + movilidad (2 × 6) → **parte central 1, 2 y 3** en circuito (3 series; 4 en el mes 1; 2 min entre partes) → **elongación** (2 × 15 s). Días sin fuerza: caminata o escaleras.",
          f"Frecuencia {p['frecuencia']}, rotación {p['rotacion']}.",
-         "**Periodización ondulada:** semanas 1 y 2 suben, la 3 es la más intensa (+1 serie en el central 1) y la 4 es descarga: carga y repeticiones 15 % por debajo de la semana 1.", "",
-         "| Mes | Fase | Variante | Semana 1 | Semana 2 | Semana 3 (pico) | Semana 4 (−15 %) | Descanso central 1 |", "|---|---|---|---|---|---|---|---|"]
+         "**Doble progresión con RIR:** semana 1 rango con RIR alto, semana 2 tope del rango con el mismo peso, semana 3 más peso y RIR más bajo (la más intensa), semana 4 descarga −15 %. Básico = primer ejercicio de cada parte central.", "",
+         "| Mes | Fase | Variante | Semana 1 | Semana 2 | Semana 3 (pico) | Semana 4 (−15 %) | Pausa entre ejercicios |", "|---|---|---|---|---|---|---|---|"]
     for m in p["meses"]:
         w = m["semanas"]
-        c = [f"{x['series']} × {x['reps']} · RIR {x['rir']}" for x in w[:2]] + [f"{w[2]['series_central_1']} × {w[2]['reps']} · RIR {w[2]['rir']}", f"{w[3]['series']} × {w[3]['reps']} · −15 % carga"]
-        L.append(f"| {m['mes']} | {m['fase']} | {m['variante']} | " + " | ".join(c) + f" | {m['descanso']['central_1']} |")
+        c = [f"{x['series']} × {x['basico']} / {x['accesorio']} · RIR {x['rir']}" for x in w[:3]] + [f"{w[3]['series']} × {w[3]['basico']} / {w[3]['accesorio']} · −15 %"]
+        L.append(f"| {m['mes']} | {m['fase']} | {m['variante']} | " + " | ".join(c) + f" | {m['descanso']['ejercicio']} |")
     if p["meses"][0].get("extra"):
         L += ["", "**Cardio al final de cada sesión:** meses 1-3: 20 min · meses 4-6: 25 min · meses 7-12: 30 min (caminata rápida, bici o elíptico, a un ritmo que te deje hablar)."]
     L += ["", "**Niveles:** básico = 2 centrales, 1 serie menos y RIR +1 (40-45 min) · intermedio = 3 centrales (50-60 min) · avanzado = 3 centrales y 1 serie más.", ""]

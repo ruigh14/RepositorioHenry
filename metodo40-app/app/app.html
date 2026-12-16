@@ -135,7 +135,8 @@ function momento() {
   const mes = Math.min(12, Math.floor(dias / 28) + 1), semana = Math.min(4, Math.floor((dias % 28) / 7) + 1);
   return {mes, semana, terminado: dias >= 336};
 }
-function proxima() { return "ABC"[(S.sesiones || []).length % 3]; }
+function proxima() { const rot = S.perfil.dias === "2" ? "AB" : "ABC"; return rot[(S.sesiones || []).length % rot.length]; }
+const TIEMPO = new Set(["plancha_frontal", "plancha_lateral", "mountain", "plancha_alta"]);
 function cambios() {
   const plan = D.planes[S.perfil.objetivo], lugar = S.perfil.lugar, out = {};
   for (const z of S.perfil.dolores || []) Object.assign(out, (plan.dolores[lugar] || {})[z] || {});
@@ -146,13 +147,14 @@ function sesion() {
   const sem = m.semanas[semana - 1], niv = nivel(), cfg = plan.niveles[niv], r = proxima();
   const rut = m.rutinas[S.perfil.lugar][r], sw = cambios();
   const rirN = v => cfg.rir === "+1" ? String(v).replace(/\d+/g, d => Math.min(4, +d + 1)) : v;
-  const centrales = rut.centrales.slice(0, cfg.centrales).map((b, k) => b.map(e => {
-    const id = sw[e.id] || e.id;
-    let series = (k === 0 && sem.series_central_1 ? sem.series_central_1 : sem.series) + cfg.series;
-    if (k === 2) series = Math.min(series, 3);
-    return {id, cambiado: id !== e.id, series: Math.max(1, series), reps: sem.reps, rir: rirN(sem.rir)};
+  const centrales = rut.centrales.slice(0, cfg.centrales).map((b, k) => b.map((e, j) => {
+    const id = sw[e.id] || e.id, basico = j === 0;
+    const series = sem.series + (k === 0 && basico ? cfg.series : 0);
+    const reps = TIEMPO.has(id) ? (semana === 4 ? "20 s" : semana >= 3 ? "30 s" : "20-30 s") : (basico ? sem.basico : sem.accesorio);
+    return {id, cambiado: id !== e.id, basico, series, reps, rir: rirN(sem.rir)};
   }));
-  return {plan, m, sem, mes, semana, niv, cfg, r, centrales, calor: rut.entrada_en_calor, elong: rut.elongacion};
+  const nombre = (m.nombres && m.nombres[S.perfil.lugar] || {})[r] || "Rutina " + r;
+  return {plan, m, sem, mes, semana, niv, cfg, r, nombre, centrales, calor: rut.entrada_en_calor, elong: rut.elongacion};
 }
 
 /* ---------- vistas ---------- */
@@ -248,26 +250,29 @@ function hoy() {
   const s = sesion(), nombreObj = OBJ.find(o => o[0] === S.perfil.objetivo)[1];
   const semTxt = s.semana === 4 ? "Semana 4 · descarga" : s.semana === 3 ? "Semana 3 · la más intensa" : `Semana ${s.semana}`;
   const dol = (S.perfil.dolores || []).length;
-  const partes = [["Entrada en calor", "40 s cada uno", s.calor.map(e => exCard(e, "40 segundos")).join("")],
-    ...s.centrales.map((b, k) => [`Central ${k + 1}`, `Descanso ${k === 0 ? s.m.descanso.central_1 : s.m.descanso.resto}`, b.map(e => exCard(e, `${e.series} × ${e.reps} · RIR ${e.rir}`, true)).join("")]),
+  const partes = [["Entrada en calor", "5-10 min + movilidad", `<div class="card"><b>Primero 5 a 10 minutos de aeróbico</b> (caminar rápido, bici o elíptico) y después estos ejercicios.</div>` + s.calor.map(e => exCard(e, "2 × 6 (por lado si corresponde) · pausa 20 s")).join("")],
+    ...s.centrales.map((b, k) => [`Parte central ${k + 1}`, `Pausa ${s.m.descanso.ejercicio}`, `<div class="card">Hacé los ejercicios <b>uno tras otro</b> y repetí la vuelta <b>${b[0].series} veces</b>. Pausa de ${s.m.descanso.ejercicio} entre ejercicios y ${s.m.descanso.parte} antes de la parte siguiente.</div>` + b.map(e => exCard(e, `${e.series} × ${e.reps}${/s$/.test(e.reps) ? "" : " · RIR " + e.rir}${e.basico ? " · básico" : ""}`, true)).join("")]),
     ...(s.m.extra ? [["Final: cardio", "", `<div class="card">${esc(s.m.extra)}</div>`]] : []),
-    ["Elongación", "30 s cada una", s.elong.map(e => exCard(e, "30 segundos")).join("")]];
+    ["Elongación final", "2 × 15 s", s.elong.map(e => exCard(e, "2 × 15 segundos (por lado si corresponde)")).join("")]];
   const k = S.parte ?? -1;
   document.body.classList.add("wiz");
   if (k < 0) {
     $("#app").innerHTML = `
     <div class="hero"><div class="k">${esc(nombreObj)} · Mes ${mes} de 12</div>
-      <div class="big">Rutina ${s.r}</div><div>${esc(s.m.fase)}: ${esc(s.m.objetivo)}</div>
+      <div class="big">${esc(s.nombre)}</div><div>${esc(s.m.fase)}: ${esc(s.m.objetivo)}</div><div style="margin-top:6px;opacity:.85">${esc(s.sem.nota)}</div>
       <span class="pill">${semTxt}</span><span class="pill" style="background:#fff;color:var(--m40-negro)">Nivel ${NIV[s.niv]} · ${s.cfg.duracion}</span></div>
     ${dol ? `<div class="alert"><b>Rutina adaptada por dolor.</b> Hoy entrenás sin impacto y en nivel básico. Si el dolor pasa de 3 sobre 10 o empeora al día siguiente, frená y consultá.
       <a class="btn" href="${D.wa}?text=${encodeURIComponent("Hola, soy " + S.perfil.nombre + " de MÉTODO 40. Quiero consultar con el equipo médico de RENOVA por un dolor.")}" target="_blank" rel="noopener">Consultar con el equipo médico de RENOVA</a></div>` : ""}
     ${s.semana === 4 ? `<div class="card"><b>Semana de descarga:</b> usá un 15 % menos de peso que en la semana 1. Es parte del plan: así seguís progresando.</div>` : ""}
+    ${(() => { const md = (S.medidas || []).slice(-1)[0]; const dias = md ? Math.floor((Date.now() - new Date(md.fecha + "T00:00:00")) / 864e5) : 99;
+      return dias >= 7 ? `<div class="alert" style="border-color:var(--m40-negro)"><b style="color:var(--m40-negro)">Toca medir:</b> cargá tu peso y tu cintura de esta semana en Progreso.${s.semana === 1 || s.semana === 4 ? " Sacate también la foto de progreso (de frente y de perfil)." : ""}</div>` : ""; })()}
+    <div class="card"><b>Días sin fuerza:</b> caminá al menos 30 minutos a buen ritmo o subí escaleras (3 a 4 series de 10 a 15 escalones).</div>
     <div class="card"><b>Hoy hacés:</b><ul class="list">${partes.map(p => `<li><span>${p[0]}</span><span class="muted">${p[1]}</span></li>`).join("")}</ul></div>
     <div class="navp"><button class="btn" id="sig">Empezar</button></div>`;
   } else {
     const [t, sub, html] = partes[k];
     $("#app").innerHTML = `<div class="pasos">${partes.map((_, i) => `<i class="${i <= k ? "on" : ""}"></i>`).join("")}</div>
-      <div class="paso-k">Rutina ${s.r} · Parte ${k + 1} de ${partes.length}</div>
+      <div class="paso-k">${esc(s.nombre)} · Parte ${k + 1} de ${partes.length}</div>
       <div class="sec-h" style="margin-top:6px"><h2>${t.replace(/ (\S+)$/, " <span>$1</span>")}</h2><span>${sub}</span></div>${html}
       ${k === partes.length - 1 ? `<p class="muted" style="text-align:center;margin-top:8px">RIR = repeticiones que te quedan en reserva al terminar la serie.</p>` : ""}
       <div class="navp"><button class="btn ghost" id="ant">Atrás</button><button class="btn" id="sig">${k === partes.length - 1 ? "Terminar sesión" : "Siguiente"}</button></div>`;

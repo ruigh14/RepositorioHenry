@@ -39,3 +39,14 @@
 ## Estructura de cada sesión (siempre igual, 19/11)
 Entrada en calor → Central 1 → Central 2 → (los centrales que hagan falta) → Elongación.
 Central 1: básicos pesados · Central 2: complementarios · Central 3: accesorios y zona media. Básico hace 2 centrales; intermedio y avanzado, 3.
+
+## Ajustado a cómo planifica Nacho en Harbiz (16/12)
+Ver `como-planifica-nacho.md`. En la app:
+- Sesión: entrada en calor aeróbica 5-10 min + movilidad (2 × 6, pausa 20 s) → partes centrales en **circuito** (uno tras otro, se repite la vuelta) → elongación 2 × 15 s.
+- **3 series** fijas (4 en el mes 1); avanzado +1 serie en el básico de la parte central 1. Básico = primer ejercicio de cada parte.
+- **Pausas**: 50 s entre ejercicios (30 s en bajar de peso, 90 s en los meses de 5 repeticiones o menos) y 2 min entre partes.
+- **Doble progresión con RIR**: semana 1 rango, semana 2 tope del rango con el mismo peso, semana 3 más peso y RIR más bajo, semana 4 descarga −15 % (se mantiene lo que Nacho pidió el 19/11).
+- **Gimnasio 3 días**: tren superior → tren inferior → full body. **2 días**: A → B. Casa: cuerpo completo.
+- **Días sin fuerza**: caminar 30 min a buen ritmo o escaleras 3-4 × 10-15 escalones.
+- **Métricas**: aviso si pasaron 7 días sin cargar peso y cintura; foto de progreso en semanas 1 y 4.
+- Los ejercicios de las rutinas son provisorios: se definen con cada cliente.

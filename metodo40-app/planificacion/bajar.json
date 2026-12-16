@@ -1,26 +1,30 @@
 {
  "objetivo": "bajar",
  "nombre": "Bajar de peso",
- "rotacion": "A → B → C; si entrena más días vuelve a A",
+ "rotacion": "3 días: A → B → C (gimnasio: tren superior, tren inferior, full body); 2 días: A → B. Si entrena más días sigue la rotación",
  "frecuencia": "2 a 3 por semana",
+ "cardio_dias_libres": [
+  "Caminar al menos 30 minutos a buen ritmo",
+  "Subir escaleras: 3 a 4 series de 10 a 15 escalones"
+ ],
  "niveles": {
   "basico": {
    "centrales": 2,
-   "series": -1,
+   "series": 0,
    "rir": "+1",
-   "duracion": "40-45 min"
+   "duracion": "40 min"
   },
   "intermedio": {
    "centrales": 3,
    "series": 0,
    "rir": "0",
-   "duracion": "50-60 min"
+   "duracion": "60 min"
   },
   "avanzado": {
    "centrales": 3,
    "series": 1,
    "rir": "0",
-   "duracion": "50-60 min"
+   "duracion": "60 min"
   }
  },
  "dolores": {
@@ -29,8 +33,7 @@
     "swing": "puente_peso",
     "sentadilla_copa": "sentadilla_cajon",
     "sentadilla_sumo": "sentadilla_cajon",
-    "push_press": "press_hombros_arrodillado",
-    "mountain": "plancha_frontal"
+    "push_press": "press_hombros_arrodillado"
    },
    "lumbar": {
     "swing": "puente_peso",
@@ -84,43 +87,54 @@
    "objetivo": "Crear el hábito y aprender la técnica",
    "variante": 1,
    "descanso": {
-    "central_1": "45 s",
-    "resto": "45 s"
+    "ejercicio": "30 s",
+    "parte": "2 min"
+   },
+   "nombres": {
+    "casa": {
+     "A": "Cuerpo completo A",
+     "B": "Cuerpo completo B",
+     "C": "Cuerpo completo C"
+    },
+    "gimnasio": {
+     "A": "Tren superior",
+     "B": "Tren inferior",
+     "C": "Full body"
+    }
    },
    "extra": "Cardio al final: 20 min de caminata rápida, bici o elíptico, a un ritmo que te deje hablar.",
    "semanas": [
     {
      "semana": 1,
-     "series": 2,
-     "reps": "15",
+     "series": 4,
+     "basico": "12-12",
+     "accesorio": "12",
      "rir": "4",
-     "carga": "base",
-     "nota": "Base del mes"
+     "nota": "Arrancá con un peso que te deje el RIR indicado"
     },
     {
      "semana": 2,
-     "series": 2,
-     "reps": "12",
+     "series": 4,
+     "basico": "12",
+     "accesorio": "12-15",
      "rir": "3",
-     "carga": "sube",
-     "nota": "Menos repeticiones, más peso"
+     "nota": "Mismo peso, más repeticiones"
     },
     {
      "semana": 3,
-     "series": 2,
-     "series_central_1": 3,
-     "reps": "12",
+     "series": 4,
+     "basico": "12",
+     "accesorio": "15",
      "rir": "3",
-     "carga": "la más alta",
-     "nota": "La semana más intensa: +1 serie en el central 1"
+     "nota": "Subí el peso: la semana más intensa del mes"
     },
     {
      "semana": 4,
-     "series": 2,
-     "reps": "13",
+     "series": 4,
+     "basico": "10",
+     "accesorio": "10",
      "rir": "4",
-     "carga": "15 % menos que la semana 1",
-     "nota": "Descarga: carga y volumen 15 % por debajo de la semana 1"
+     "nota": "Descarga: 15 % menos de peso y de repeticiones"
     }
    ],
    "rutinas": {
@@ -403,36 +417,40 @@
       "centrales": [
        [
         {
-         "id": "sentadilla_barra",
-         "nombre": "Sentadilla con barra"
-        },
-        {
          "id": "press_plano",
          "nombre": "Press plano con barra"
-        }
-       ],
-       [
-        {
-         "id": "remo_polea_baja",
-         "nombre": "Remo en polea baja"
         },
-        {
-         "id": "curl_isquio",
-         "nombre": "Curl de isquiotibiales sentado"
-        }
-       ],
-       [
         {
          "id": "elevaciones_laterales",
          "nombre": "Elevaciones laterales"
         },
         {
-         "id": "biceps_polea",
-         "nombre": "Curl de bíceps en polea"
+         "id": "curl_biceps",
+         "nombre": "Curl de bíceps con mancuernas"
+        }
+       ],
+       [
+        {
+         "id": "jalones",
+         "nombre": "Jalón al pecho"
         },
         {
-         "id": "plancha_frontal",
-         "nombre": "Plancha frontal"
+         "id": "triceps_soga",
+         "nombre": "Extensión de tríceps con soga"
+        },
+        {
+         "id": "face_pull",
+         "nombre": "Face pull"
+        }
+       ],
+       [
+        {
+         "id": "press_frances",
+         "nombre": "Press francés con mancuernas"
+        },
+        {
+         "id": "biceps_polea",
+         "nombre": "Curl de bíceps en polea"
         }
        ]
       ],
@@ -489,36 +507,40 @@
       "centrales": [
        [
         {
-         "id": "peso_muerto_barra",
-         "nombre": "Peso muerto con barra"
+         "id": "sentadilla_barra",
+         "nombre": "Sentadilla con barra"
         },
         {
-         "id": "press_45_barra",
-         "nombre": "Press inclinado con barra"
-        }
-       ],
-       [
-        {
-         "id": "hack",
-         "nombre": "Sentadilla hack"
+         "id": "pm_rumano_maquina",
+         "nombre": "Peso muerto rumano en máquina"
         },
-        {
-         "id": "jalones",
-         "nombre": "Jalón al pecho"
-        }
-       ],
-       [
         {
          "id": "ext_cuadriceps",
          "nombre": "Extensión de cuádriceps"
+        }
+       ],
+       [
+        {
+         "id": "elevacion_cadera_cajon",
+         "nombre": "Elevación de cadera en banco"
         },
         {
-         "id": "face_pull",
-         "nombre": "Face pull"
+         "id": "curl_isquio",
+         "nombre": "Curl de isquiotibiales sentado"
         },
         {
-         "id": "press_frances",
-         "nombre": "Press francés con mancuernas"
+         "id": "plancha_frontal",
+         "nombre": "Plancha frontal"
+        }
+       ],
+       [
+        {
+         "id": "prensa",
+         "nombre": "Prensa"
+        },
+        {
+         "id": "bicho_muerto_disco",
+         "nombre": "Bicho muerto con disco"
         }
        ]
       ],
@@ -575,36 +597,44 @@
       "centrales": [
        [
         {
-         "id": "prensa",
-         "nombre": "Prensa"
+         "id": "sentadilla_copa",
+         "nombre": "Sentadilla en copa"
         },
         {
-         "id": "press_militar_maquina",
-         "nombre": "Press de hombros en máquina"
+         "id": "remo_polea_baja",
+         "nombre": "Remo en polea baja"
+        },
+        {
+         "id": "mountain",
+         "nombre": "Mountain climber"
         }
        ],
        [
         {
-         "id": "pm_rumano_maquina",
-         "nombre": "Peso muerto rumano en máquina"
+         "id": "press_45_barra",
+         "nombre": "Press inclinado con barra"
         },
         {
-         "id": "remo_45_barra",
-         "nombre": "Remo inclinado con barra"
+         "id": "elevacion_cadera_cajon",
+         "nombre": "Elevación de cadera en banco"
+        },
+        {
+         "id": "fondos_banco",
+         "nombre": "Fondos de tríceps en banco"
+        },
+        {
+         "id": "plancha_lateral",
+         "nombre": "Plancha lateral"
         }
        ],
        [
-        {
-         "id": "triceps_soga",
-         "nombre": "Extensión de tríceps con soga"
-        },
         {
          "id": "biceps_martillo",
          "nombre": "Bíceps martillo"
         },
         {
-         "id": "bicho_muerto_disco",
-         "nombre": "Bicho muerto con disco"
+         "id": "press_pallof",
+         "nombre": "Press Pallof"
         }
        ]
       ],
@@ -644,43 +674,54 @@
    "objetivo": "Más trabajo con descansos cortos",
    "variante": 1,
    "descanso": {
-    "central_1": "45 s",
-    "resto": "45 s"
+    "ejercicio": "30 s",
+    "parte": "2 min"
+   },
+   "nombres": {
+    "casa": {
+     "A": "Cuerpo completo A",
+     "B": "Cuerpo completo B",
+     "C": "Cuerpo completo C"
+    },
+    "gimnasio": {
+     "A": "Tren superior",
+     "B": "Tren inferior",
+     "C": "Full body"
+    }
    },
    "extra": "Cardio al final: 20 min de caminata rápida, bici o elíptico, a un ritmo que te deje hablar.",
    "semanas": [
     {
      "semana": 1,
      "series": 3,
-     "reps": "15",
+     "basico": "10-12",
+     "accesorio": "12",
      "rir": "3",
-     "carga": "base",
-     "nota": "Base del mes"
+     "nota": "Arrancá con un peso que te deje el RIR indicado"
     },
     {
      "semana": 2,
      "series": 3,
-     "reps": "12",
+     "basico": "12",
+     "accesorio": "12-15",
      "rir": "3",
-     "carga": "sube",
-     "nota": "Menos repeticiones, más peso"
+     "nota": "Mismo peso, más repeticiones"
     },
     {
      "semana": 3,
      "series": 3,
-     "series_central_1": 4,
-     "reps": "10",
+     "basico": "12",
+     "accesorio": "15",
      "rir": "2",
-     "carga": "la más alta",
-     "nota": "La semana más intensa: +1 serie en el central 1"
+     "nota": "Subí el peso: la semana más intensa del mes"
     },
     {
      "semana": 4,
      "series": 3,
-     "reps": "13",
+     "basico": "10",
+     "accesorio": "10",
      "rir": "4",
-     "carga": "15 % menos que la semana 1",
-     "nota": "Descarga: carga y volumen 15 % por debajo de la semana 1"
+     "nota": "Descarga: 15 % menos de peso y de repeticiones"
     }
    ],
    "rutinas": {
@@ -963,36 +1004,40 @@
       "centrales": [
        [
         {
-         "id": "sentadilla_barra",
-         "nombre": "Sentadilla con barra"
-        },
-        {
          "id": "press_plano",
          "nombre": "Press plano con barra"
-        }
-       ],
-       [
-        {
-         "id": "remo_polea_baja",
-         "nombre": "Remo en polea baja"
         },
-        {
-         "id": "curl_isquio",
-         "nombre": "Curl de isquiotibiales sentado"
-        }
-       ],
-       [
         {
          "id": "elevaciones_laterales",
          "nombre": "Elevaciones laterales"
         },
         {
-         "id": "biceps_polea",
-         "nombre": "Curl de bíceps en polea"
+         "id": "curl_biceps",
+         "nombre": "Curl de bíceps con mancuernas"
+        }
+       ],
+       [
+        {
+         "id": "jalones",
+         "nombre": "Jalón al pecho"
         },
         {
-         "id": "plancha_frontal",
-         "nombre": "Plancha frontal"
+         "id": "triceps_soga",
+         "nombre": "Extensión de tríceps con soga"
+        },
+        {
+         "id": "face_pull",
+         "nombre": "Face pull"
+        }
+       ],
+       [
+        {
+         "id": "press_frances",
+         "nombre": "Press francés con mancuernas"
+        },
+        {
+         "id": "biceps_polea",
+         "nombre": "Curl de bíceps en polea"
         }
        ]
       ],
@@ -1049,36 +1094,40 @@
       "centrales": [
        [
         {
-         "id": "peso_muerto_barra",
-         "nombre": "Peso muerto con barra"
+         "id": "sentadilla_barra",
+         "nombre": "Sentadilla con barra"
         },
         {
-         "id": "press_45_barra",
-         "nombre": "Press inclinado con barra"
-        }
-       ],
-       [
-        {
-         "id": "hack",
-         "nombre": "Sentadilla hack"
+         "id": "pm_rumano_maquina",
+         "nombre": "Peso muerto rumano en máquina"
         },
-        {
-         "id": "jalones",
-         "nombre": "Jalón al pecho"
-        }
-       ],
-       [
         {
          "id": "ext_cuadriceps",
          "nombre": "Extensión de cuádriceps"
+        }
+       ],
+       [
+        {
+         "id": "elevacion_cadera_cajon",
+         "nombre": "Elevación de cadera en banco"
         },
         {
-         "id": "face_pull",
-         "nombre": "Face pull"
+         "id": "curl_isquio",
+         "nombre": "Curl de isquiotibiales sentado"
         },
         {
-         "id": "press_frances",
-         "nombre": "Press francés con mancuernas"
+         "id": "plancha_frontal",
+         "nombre": "Plancha frontal"
+        }
+       ],
+       [
+        {
+         "id": "prensa",
+         "nombre": "Prensa"
+        },
+        {
+         "id": "bicho_muerto_disco",
+         "nombre": "Bicho muerto con disco"
         }
        ]
       ],
@@ -1135,36 +1184,44 @@
       "centrales": [
        [
         {
-         "id": "prensa",
-         "nombre": "Prensa"
+         "id": "sentadilla_copa",
+         "nombre": "Sentadilla en copa"
         },
         {
-         "id": "press_militar_maquina",
-         "nombre": "Press de hombros en máquina"
+         "id": "remo_polea_baja",
+         "nombre": "Remo en polea baja"
+        },
+        {
+         "id": "mountain",
+         "nombre": "Mountain climber"
         }
        ],
        [
         {
-         "id": "pm_rumano_maquina",
-         "nombre": "Peso muerto rumano en máquina"
+         "id": "press_45_barra",
+         "nombre": "Press inclinado con barra"
         },
         {
-         "id": "remo_45_barra",
-         "nombre": "Remo inclinado con barra"
+         "id": "elevacion_cadera_cajon",
+         "nombre": "Elevación de cadera en banco"
+        },
+        {
+         "id": "fondos_banco",
+         "nombre": "Fondos de tríceps en banco"
+        },
+        {
+         "id": "plancha_lateral",
+         "nombre": "Plancha lateral"
         }
        ],
        [
-        {
-         "id": "triceps_soga",
-         "nombre": "Extensión de tríceps con soga"
-        },
         {
          "id": "biceps_martillo",
          "nombre": "Bíceps martillo"
         },
         {
-         "id": "bicho_muerto_disco",
-         "nombre": "Bicho muerto con disco"
+         "id": "press_pallof",
+         "nombre": "Press Pallof"
         }
        ]
       ],
@@ -1204,43 +1261,54 @@
    "objetivo": "Mismo trabajo en menos tiempo",
    "variante": 1,
    "descanso": {
-    "central_1": "45 s",
-    "resto": "45 s"
+    "ejercicio": "30 s",
+    "parte": "2 min"
+   },
+   "nombres": {
+    "casa": {
+     "A": "Cuerpo completo A",
+     "B": "Cuerpo completo B",
+     "C": "Cuerpo completo C"
+    },
+    "gimnasio": {
+     "A": "Tren superior",
+     "B": "Tren inferior",
+     "C": "Full body"
+    }
    },
    "extra": "Cardio al final: 20 min de caminata rápida, bici o elíptico, a un ritmo que te deje hablar.",
    "semanas": [
     {
      "semana": 1,
      "series": 3,
-     "reps": "12",
+     "basico": "10-12",
+     "accesorio": "12",
      "rir": "3",
-     "carga": "base",
-     "nota": "Base del mes"
+     "nota": "Arrancá con un peso que te deje el RIR indicado"
     },
     {
      "semana": 2,
      "series": 3,
-     "reps": "12",
+     "basico": "12",
+     "accesorio": "12-12",
      "rir": "2",
-     "carga": "sube",
-     "nota": "Menos repeticiones, más peso"
+     "nota": "Mismo peso, más repeticiones"
     },
     {
      "semana": 3,
      "series": 3,
-     "series_central_1": 4,
-     "reps": "10",
+     "basico": "12",
+     "accesorio": "12",
      "rir": "2",
-     "carga": "la más alta",
-     "nota": "La semana más intensa: +1 serie en el central 1"
+     "nota": "Subí el peso: la semana más intensa del mes"
     },
     {
      "semana": 4,
      "series": 3,
-     "reps": "10",
+     "basico": "10",
+     "accesorio": "10",
      "rir": "4",
-     "carga": "15 % menos que la semana 1",
-     "nota": "Descarga: carga y volumen 15 % por debajo de la semana 1"
+     "nota": "Descarga: 15 % menos de peso y de repeticiones"
     }
    ],
    "rutinas": {
@@ -1523,36 +1591,40 @@
       "centrales": [
        [
         {
-         "id": "sentadilla_barra",
-         "nombre": "Sentadilla con barra"
-        },
-        {
          "id": "press_plano",
          "nombre": "Press plano con barra"
-        }
-       ],
-       [
-        {
-         "id": "remo_polea_baja",
-         "nombre": "Remo en polea baja"
         },
-        {
-         "id": "curl_isquio",
-         "nombre": "Curl de isquiotibiales sentado"
-        }
-       ],
-       [
         {
          "id": "elevaciones_laterales",
          "nombre": "Elevaciones laterales"
         },
         {
-         "id": "biceps_polea",
-         "nombre": "Curl de bíceps en polea"
+         "id": "curl_biceps",
+         "nombre": "Curl de bíceps con mancuernas"
+        }
+       ],
+       [
+        {
+         "id": "jalones",
+         "nombre": "Jalón al pecho"
         },
         {
-         "id": "plancha_frontal",
-         "nombre": "Plancha frontal"
+         "id": "triceps_soga",
+         "nombre": "Extensión de tríceps con soga"
+        },
+        {
+         "id": "face_pull",
+         "nombre": "Face pull"
+        }
+       ],
+       [
+        {
+         "id": "press_frances",
+         "nombre": "Press francés con mancuernas"
+        },
+        {
+         "id": "biceps_polea",
+         "nombre": "Curl de bíceps en polea"
         }
        ]
       ],
@@ -1609,36 +1681,40 @@
       "centrales": [
        [
         {
-         "id": "peso_muerto_barra",
-         "nombre": "Peso muerto con barra"
+         "id": "sentadilla_barra",
+         "nombre": "Sentadilla con barra"
         },
         {
-         "id": "press_45_barra",
-         "nombre": "Press inclinado con barra"
-        }
-       ],
-       [
-        {
-         "id": "hack",
-         "nombre": "Sentadilla hack"
+         "id": "pm_rumano_maquina",
+         "nombre": "Peso muerto rumano en máquina"
         },
-        {
-         "id": "jalones",
-         "nombre": "Jalón al pecho"
-        }
-       ],
-       [
         {
          "id": "ext_cuadriceps",
          "nombre": "Extensión de cuádriceps"
+        }
+       ],
+       [
+        {
+         "id": "elevacion_cadera_cajon",
+         "nombre": "Elevación de cadera en banco"
         },
         {
-         "id": "face_pull",
-         "nombre": "Face pull"
+         "id": "curl_isquio",
+         "nombre": "Curl de isquiotibiales sentado"
         },
         {
-         "id": "press_frances",
-         "nombre": "Press francés con mancuernas"
+         "id": "plancha_frontal",
+         "nombre": "Plancha frontal"
+        }
+       ],
+       [
+        {
+         "id": "prensa",
+         "nombre": "Prensa"
+        },
+        {
+         "id": "bicho_muerto_disco",
+         "nombre": "Bicho muerto con disco"
         }
        ]
       ],
@@ -1695,36 +1771,44 @@
       "centrales": [
        [
         {
-         "id": "prensa",
-         "nombre": "Prensa"
+         "id": "sentadilla_copa",
+         "nombre": "Sentadilla en copa"
         },
         {
-         "id": "press_militar_maquina",
-         "nombre": "Press de hombros en máquina"
+         "id": "remo_polea_baja",
+         "nombre": "Remo en polea baja"
+        },
+        {
+         "id": "mountain",
+         "nombre": "Mountain climber"
         }
        ],
        [
         {
-         "id": "pm_rumano_maquina",
-         "nombre": "Peso muerto rumano en máquina"
+         "id": "press_45_barra",
+         "nombre": "Press inclinado con barra"
         },
         {
-         "id": "remo_45_barra",
-         "nombre": "Remo inclinado con barra"
+         "id": "elevacion_cadera_cajon",
+         "nombre": "Elevación de cadera en banco"
+        },
+        {
+         "id": "fondos_banco",
+         "nombre": "Fondos de tríceps en banco"
+        },
+        {
+         "id": "plancha_lateral",
+         "nombre": "Plancha lateral"
         }
        ],
        [
-        {
-         "id": "triceps_soga",
-         "nombre": "Extensión de tríceps con soga"
-        },
         {
          "id": "biceps_martillo",
          "nombre": "Bíceps martillo"
         },
         {
-         "id": "bicho_muerto_disco",
-         "nombre": "Bicho muerto con disco"
+         "id": "press_pallof",
+         "nombre": "Press Pallof"
         }
        ]
       ],
@@ -1764,43 +1848,54 @@
    "objetivo": "Cargas más altas para no perder músculo",
    "variante": 1,
    "descanso": {
-    "central_1": "90 s",
-    "resto": "45 s"
+    "ejercicio": "30 s",
+    "parte": "2 min"
+   },
+   "nombres": {
+    "casa": {
+     "A": "Cuerpo completo A",
+     "B": "Cuerpo completo B",
+     "C": "Cuerpo completo C"
+    },
+    "gimnasio": {
+     "A": "Tren superior",
+     "B": "Tren inferior",
+     "C": "Full body"
+    }
    },
    "extra": "Cardio al final: 25 min de caminata rápida, bici o elíptico, a un ritmo que te deje hablar.",
    "semanas": [
     {
      "semana": 1,
      "series": 3,
-     "reps": "10",
+     "basico": "6-8",
+     "accesorio": "8",
      "rir": "3",
-     "carga": "base",
-     "nota": "Base del mes"
+     "nota": "Arrancá con un peso que te deje el RIR indicado"
     },
     {
      "semana": 2,
      "series": 3,
-     "reps": "8",
+     "basico": "8",
+     "accesorio": "8-10",
      "rir": "2",
-     "carga": "sube",
-     "nota": "Menos repeticiones, más peso"
+     "nota": "Mismo peso, más repeticiones"
     },
     {
      "semana": 3,
      "series": 3,
-     "series_central_1": 4,
-     "reps": "6",
+     "basico": "8",
+     "accesorio": "10",
      "rir": "2",
-     "carga": "la más alta",
-     "nota": "La semana más intensa: +1 serie en el central 1"
+     "nota": "Subí el peso: la semana más intensa del mes"
     },
     {
      "semana": 4,
      "series": 3,
-     "reps": "8",
+     "basico": "7",
+     "accesorio": "7",
      "rir": "4",
-     "carga": "15 % menos que la semana 1",
-     "nota": "Descarga: carga y volumen 15 % por debajo de la semana 1"
+     "nota": "Descarga: 15 % menos de peso y de repeticiones"
     }
    ],
    "rutinas": {
@@ -2083,36 +2178,40 @@
       "centrales": [
        [
         {
-         "id": "sentadilla_barra",
-         "nombre": "Sentadilla con barra"
-        },
-        {
          "id": "press_plano",
          "nombre": "Press plano con barra"
-        }
-       ],
-       [
-        {
-         "id": "remo_polea_baja",
-         "nombre": "Remo en polea baja"
         },
-        {
-         "id": "curl_isquio",
-         "nombre": "Curl de isquiotibiales sentado"
-        }
-       ],
-       [
         {
          "id": "elevaciones_laterales",
          "nombre": "Elevaciones laterales"
         },
         {
-         "id": "biceps_polea",
-         "nombre": "Curl de bíceps en polea"
+         "id": "curl_biceps",
+         "nombre": "Curl de bíceps con mancuernas"
+        }
+       ],
+       [
+        {
+         "id": "jalones",
+         "nombre": "Jalón al pecho"
         },
         {
-         "id": "plancha_frontal",
-         "nombre": "Plancha frontal"
+         "id": "triceps_soga",
+         "nombre": "Extensión de tríceps con soga"
+        },
+        {
+         "id": "face_pull",
+         "nombre": "Face pull"
+        }
+       ],
+       [
+        {
+         "id": "press_frances",
+         "nombre": "Press francés con mancuernas"
+        },
+        {
+         "id": "biceps_polea",
+         "nombre": "Curl de bíceps en polea"
         }
        ]
       ],
@@ -2169,36 +2268,40 @@
       "centrales": [
        [
         {
-         "id": "peso_muerto_barra",
-         "nombre": "Peso muerto con barra"
+         "id": "sentadilla_barra",
+         "nombre": "Sentadilla con barra"
         },
         {
-         "id": "press_45_barra",
-         "nombre": "Press inclinado con barra"
-        }
-       ],
-       [
-        {
-         "id": "hack",
-         "nombre": "Sentadilla hack"
+         "id": "pm_rumano_maquina",
+         "nombre": "Peso muerto rumano en máquina"
         },
-        {
-         "id": "jalones",
-         "nombre": "Jalón al pecho"
-        }
-       ],
-       [
         {
          "id": "ext_cuadriceps",
          "nombre": "Extensión de cuádriceps"
+        }
+       ],
+       [
+        {
+         "id": "elevacion_cadera_cajon",
+         "nombre": "Elevación de cadera en banco"
         },
         {
-         "id": "face_pull",
-         "nombre": "Face pull"
+         "id": "curl_isquio",
+         "nombre": "Curl de isquiotibiales sentado"
         },
         {
-         "id": "press_frances",
-         "nombre": "Press francés con mancuernas"
+         "id": "plancha_frontal",
+         "nombre": "Plancha frontal"
+        }
+       ],
+       [
+        {
+         "id": "prensa",
+         "nombre": "Prensa"
+        },
+        {
+         "id": "bicho_muerto_disco",
+         "nombre": "Bicho muerto con disco"
         }
        ]
       ],
@@ -2255,36 +2358,44 @@
       "centrales": [
        [
         {
-         "id": "prensa",
-         "nombre": "Prensa"
+         "id": "sentadilla_copa",
+         "nombre": "Sentadilla en copa"
         },
         {
-         "id": "press_militar_maquina",
-         "nombre": "Press de hombros en máquina"
+         "id": "remo_polea_baja",
+         "nombre": "Remo en polea baja"
+        },
+        {
+         "id": "mountain",
+         "nombre": "Mountain climber"
         }
        ],
        [
         {
-         "id": "pm_rumano_maquina",
-         "nombre": "Peso muerto rumano en máquina"
+         "id": "press_45_barra",
+         "nombre": "Press inclinado con barra"
         },
         {
-         "id": "remo_45_barra",
-         "nombre": "Remo inclinado con barra"
+         "id": "elevacion_cadera_cajon",
+         "nombre": "Elevación de cadera en banco"
+        },
+        {
+         "id": "fondos_banco",
+         "nombre": "Fondos de tríceps en banco"
+        },
+        {
+         "id": "plancha_lateral",
+         "nombre": "Plancha lateral"
         }
        ],
        [
-        {
-         "id": "triceps_soga",
-         "nombre": "Extensión de tríceps con soga"
-        },
         {
          "id": "biceps_martillo",
          "nombre": "Bíceps martillo"
         },
         {
-         "id": "bicho_muerto_disco",
-         "nombre": "Bicho muerto con disco"
+         "id": "press_pallof",
+         "nombre": "Press Pallof"
         }
        ]
       ],
@@ -2324,43 +2435,54 @@
    "objetivo": "Encadenar ejercicios con poco descanso",
    "variante": 1,
    "descanso": {
-    "central_1": "30 s",
-    "resto": "45 s"
+    "ejercicio": "30 s",
+    "parte": "2 min"
+   },
+   "nombres": {
+    "casa": {
+     "A": "Cuerpo completo A",
+     "B": "Cuerpo completo B",
+     "C": "Cuerpo completo C"
+    },
+    "gimnasio": {
+     "A": "Tren superior",
+     "B": "Tren inferior",
+     "C": "Full body"
+    }
    },
    "extra": "Cardio al final: 25 min de caminata rápida, bici o elíptico, a un ritmo que te deje hablar.",
    "semanas": [
     {
      "semana": 1,
      "series": 3,
-     "reps": "15",
+     "basico": "12-12",
+     "accesorio": "12",
      "rir": "3",
-     "carga": "base",
-     "nota": "Base del mes"
+     "nota": "Arrancá con un peso que te deje el RIR indicado"
     },
     {
      "semana": 2,
      "series": 3,
-     "reps": "12",
+     "basico": "12",
+     "accesorio": "12-15",
      "rir": "2",
-     "carga": "sube",
-     "nota": "Menos repeticiones, más peso"
+     "nota": "Mismo peso, más repeticiones"
     },
     {
      "semana": 3,
      "series": 3,
-     "series_central_1": 4,
-     "reps": "12",
+     "basico": "12",
+     "accesorio": "15",
      "rir": "2",
-     "carga": "la más alta",
-     "nota": "La semana más intensa: +1 serie en el central 1"
+     "nota": "Subí el peso: la semana más intensa del mes"
     },
     {
      "semana": 4,
      "series": 3,
-     "reps": "13",
+     "basico": "10",
+     "accesorio": "10",
      "rir": "4",
-     "carga": "15 % menos que la semana 1",
-     "nota": "Descarga: carga y volumen 15 % por debajo de la semana 1"
+     "nota": "Descarga: 15 % menos de peso y de repeticiones"
     }
    ],
    "rutinas": {
@@ -2643,36 +2765,40 @@
       "centrales": [
        [
         {
-         "id": "sentadilla_barra",
-         "nombre": "Sentadilla con barra"
-        },
-        {
          "id": "press_plano",
          "nombre": "Press plano con barra"
-        }
-       ],
-       [
-        {
-         "id": "remo_polea_baja",
-         "nombre": "Remo en polea baja"
         },
-        {
-         "id": "curl_isquio",
-         "nombre": "Curl de isquiotibiales sentado"
-        }
-       ],
-       [
         {
          "id": "elevaciones_laterales",
          "nombre": "Elevaciones laterales"
         },
         {
-         "id": "biceps_polea",
-         "nombre": "Curl de bíceps en polea"
+         "id": "curl_biceps",
+         "nombre": "Curl de bíceps con mancuernas"
+        }
+       ],
+       [
+        {
+         "id": "jalones",
+         "nombre": "Jalón al pecho"
         },
         {
-         "id": "plancha_frontal",
-         "nombre": "Plancha frontal"
+         "id": "triceps_soga",
+         "nombre": "Extensión de tríceps con soga"
+        },
+        {
+         "id": "face_pull",
+         "nombre": "Face pull"
+        }
+       ],
+       [
+        {
+         "id": "press_frances",
+         "nombre": "Press francés con mancuernas"
+        },
+        {
+         "id": "biceps_polea",
+         "nombre": "Curl de bíceps en polea"
         }
        ]
       ],
@@ -2729,36 +2855,40 @@
       "centrales": [
        [
         {
-         "id": "peso_muerto_barra",
-         "nombre": "Peso muerto con barra"
+         "id": "sentadilla_barra",
+         "nombre": "Sentadilla con barra"
         },
         {
-         "id": "press_45_barra",
-         "nombre": "Press inclinado con barra"
-        }
-       ],
-       [
-        {
-         "id": "hack",
-         "nombre": "Sentadilla hack"
+         "id": "pm_rumano_maquina",
+         "nombre": "Peso muerto rumano en máquina"
         },
-        {
-         "id": "jalones",
-         "nombre": "Jalón al pecho"
-        }
-       ],
-       [
         {
          "id": "ext_cuadriceps",
          "nombre": "Extensión de cuádriceps"
+        }
+       ],
+       [
+        {
+         "id": "elevacion_cadera_cajon",
+         "nombre": "Elevación de cadera en banco"
         },
         {
-         "id": "face_pull",
-         "nombre": "Face pull"
+         "id": "curl_isquio",
+         "nombre": "Curl de isquiotibiales sentado"
         },
         {
-         "id": "press_frances",
-         "nombre": "Press francés con mancuernas"
+         "id": "plancha_frontal",
+         "nombre": "Plancha frontal"
+        }
+       ],
+       [
+        {
+         "id": "prensa",
+         "nombre": "Prensa"
+        },
+        {
+         "id": "bicho_muerto_disco",
+         "nombre": "Bicho muerto con disco"
         }
        ]
       ],
@@ -2815,36 +2945,44 @@
       "centrales": [
        [
         {
-         "id": "prensa",
-         "nombre": "Prensa"
+         "id": "sentadilla_copa",
+         "nombre": "Sentadilla en copa"
         },
         {
-         "id": "press_militar_maquina",
-         "nombre": "Press de hombros en máquina"
+         "id": "remo_polea_baja",
+         "nombre": "Remo en polea baja"
+        },
+        {
+         "id": "mountain",
+         "nombre": "Mountain climber"
         }
        ],
        [
         {
-         "id": "pm_rumano_maquina",
-         "nombre": "Peso muerto rumano en máquina"
+         "id": "press_45_barra",
+         "nombre": "Press inclinado con barra"
         },
         {
-         "id": "remo_45_barra",
-         "nombre": "Remo inclinado con barra"
+         "id": "elevacion_cadera_cajon",
+         "nombre": "Elevación de cadera en banco"
+        },
+        {
+         "id": "fondos_banco",
+         "nombre": "Fondos de tríceps en banco"
+        },
+        {
+         "id": "plancha_lateral",
+         "nombre": "Plancha lateral"
         }
        ],
        [
-        {
-         "id": "triceps_soga",
-         "nombre": "Extensión de tríceps con soga"
-        },
         {
          "id": "biceps_martillo",
          "nombre": "Bíceps martillo"
         },
         {
-         "id": "bicho_muerto_disco",
-         "nombre": "Bicho muerto con disco"
+         "id": "press_pallof",
+         "nombre": "Press Pallof"
         }
        ]
       ],
@@ -2884,43 +3022,54 @@
    "objetivo": "Medir peso, cintura y fuerza (semana 4)",
    "variante": 1,
    "descanso": {
-    "central_1": "60 s",
-    "resto": "45 s"
+    "ejercicio": "30 s",
+    "parte": "2 min"
+   },
+   "nombres": {
+    "casa": {
+     "A": "Cuerpo completo A",
+     "B": "Cuerpo completo B",
+     "C": "Cuerpo completo C"
+    },
+    "gimnasio": {
+     "A": "Tren superior",
+     "B": "Tren inferior",
+     "C": "Full body"
+    }
    },
    "extra": "Cardio al final: 25 min de caminata rápida, bici o elíptico, a un ritmo que te deje hablar.",
    "semanas": [
     {
      "semana": 1,
      "series": 3,
-     "reps": "12",
+     "basico": "8-10",
+     "accesorio": "10",
      "rir": "3",
-     "carga": "base",
-     "nota": "Base del mes"
+     "nota": "Arrancá con un peso que te deje el RIR indicado"
     },
     {
      "semana": 2,
      "series": 3,
-     "reps": "10",
+     "basico": "10",
+     "accesorio": "10-12",
      "rir": "2",
-     "carga": "sube",
-     "nota": "Menos repeticiones, más peso"
+     "nota": "Mismo peso, más repeticiones"
     },
     {
      "semana": 3,
      "series": 3,
-     "series_central_1": 4,
-     "reps": "8",
+     "basico": "10",
+     "accesorio": "12",
      "rir": "2",
-     "carga": "la más alta",
-     "nota": "La semana más intensa: +1 serie en el central 1"
+     "nota": "Subí el peso: la semana más intensa del mes"
     },
     {
      "semana": 4,
      "series": 3,
-     "reps": "10",
+     "basico": "8",
+     "accesorio": "8",
      "rir": "4",
-     "carga": "15 % menos que la semana 1",
-     "nota": "Descarga: carga y volumen 15 % por debajo de la semana 1"
+     "nota": "Descarga: 15 % menos de peso y de repeticiones"
     }
    ],
    "rutinas": {
@@ -3203,36 +3352,40 @@
       "centrales": [
        [
         {
-         "id": "sentadilla_barra",
-         "nombre": "Sentadilla con barra"
-        },
-        {
          "id": "press_plano",
          "nombre": "Press plano con barra"
-        }
-       ],
-       [
-        {
-         "id": "remo_polea_baja",
-         "nombre": "Remo en polea baja"
         },
-        {
-         "id": "curl_isquio",
-         "nombre": "Curl de isquiotibiales sentado"
-        }
-       ],
-       [
         {
          "id": "elevaciones_laterales",
          "nombre": "Elevaciones laterales"
         },
         {
-         "id": "biceps_polea",
-         "nombre": "Curl de bíceps en polea"
+         "id": "curl_biceps",
+         "nombre": "Curl de bíceps con mancuernas"
+        }
+       ],
+       [
+        {
+         "id": "jalones",
+         "nombre": "Jalón al pecho"
         },
         {
-         "id": "plancha_frontal",
-         "nombre": "Plancha frontal"
+         "id": "triceps_soga",
+         "nombre": "Extensión de tríceps con soga"
+        },
+        {
+         "id": "face_pull",
+         "nombre": "Face pull"
+        }
+       ],
+       [
+        {
+         "id": "press_frances",
+         "nombre": "Press francés con mancuernas"
+        },
+        {
+         "id": "biceps_polea",
+         "nombre": "Curl de bíceps en polea"
         }
        ]
       ],
@@ -3289,36 +3442,40 @@
       "centrales": [
        [
         {
-         "id": "peso_muerto_barra",
-         "nombre": "Peso muerto con barra"
+         "id": "sentadilla_barra",
+         "nombre": "Sentadilla con barra"
         },
         {
-         "id": "press_45_barra",
-         "nombre": "Press inclinado con barra"
-        }
-       ],
-       [
-        {
-         "id": "hack",
-         "nombre": "Sentadilla hack"
+         "id": "pm_rumano_maquina",
+         "nombre": "Peso muerto rumano en máquina"
         },
-        {
-         "id": "jalones",
-         "nombre": "Jalón al pecho"
-        }
-       ],
-       [
         {
          "id": "ext_cuadriceps",
          "nombre": "Extensión de cuádriceps"
+        }
+       ],
+       [
+        {
+         "id": "elevacion_cadera_cajon",
+         "nombre": "Elevación de cadera en banco"
         },
         {
-         "id": "face_pull",
-         "nombre": "Face pull"
+         "id": "curl_isquio",
+         "nombre": "Curl de isquiotibiales sentado"
         },
         {
-         "id": "press_frances",
-         "nombre": "Press francés con mancuernas"
+         "id": "plancha_frontal",
+         "nombre": "Plancha frontal"
+        }
+       ],
+       [
+        {
+         "id": "prensa",
+         "nombre": "Prensa"
+        },
+        {
+         "id": "bicho_muerto_disco",
+         "nombre": "Bicho muerto con disco"
         }
        ]
       ],
@@ -3375,36 +3532,44 @@
       "centrales": [
        [
         {
-         "id": "prensa",
-         "nombre": "Prensa"
+         "id": "sentadilla_copa",
+         "nombre": "Sentadilla en copa"
         },
         {
-         "id": "press_militar_maquina",
-         "nombre": "Press de hombros en máquina"
+         "id": "remo_polea_baja",
+         "nombre": "Remo en polea baja"
+        },
+        {
+         "id": "mountain",
+         "nombre": "Mountain climber"
         }
        ],
        [
         {
-         "id": "pm_rumano_maquina",
-         "nombre": "Peso muerto rumano en máquina"
+         "id": "press_45_barra",
+         "nombre": "Press inclinado con barra"
         },
         {
-         "id": "remo_45_barra",
-         "nombre": "Remo inclinado con barra"
+         "id": "elevacion_cadera_cajon",
+         "nombre": "Elevación de cadera en banco"
+        },
+        {
+         "id": "fondos_banco",
+         "nombre": "Fondos de tríceps en banco"
+        },
+        {
+         "id": "plancha_lateral",
+         "nombre": "Plancha lateral"
         }
        ],
        [
-        {
-         "id": "triceps_soga",
-         "nombre": "Extensión de tríceps con soga"
-        },
         {
          "id": "biceps_martillo",
          "nombre": "Bíceps martillo"
         },
         {
-         "id": "bicho_muerto_disco",
-         "nombre": "Bicho muerto con disco"
+         "id": "press_pallof",
+         "nombre": "Press Pallof"
         }
        ]
       ],
@@ -3444,43 +3609,54 @@
    "objetivo": "Cambian los ejercicios: variante 2",
    "variante": 2,
    "descanso": {
-    "central_1": "45 s",
-    "resto": "45 s"
+    "ejercicio": "30 s",
+    "parte": "2 min"
+   },
+   "nombres": {
+    "casa": {
+     "A": "Cuerpo completo A",
+     "B": "Cuerpo completo B",
+     "C": "Cuerpo completo C"
+    },
+    "gimnasio": {
+     "A": "Tren superior",
+     "B": "Tren inferior",
+     "C": "Full body"
+    }
    },
    "extra": "Cardio al final: 30 min de caminata rápida, bici o elíptico, a un ritmo que te deje hablar.",
    "semanas": [
     {
      "semana": 1,
      "series": 3,
-     "reps": "15",
+     "basico": "10-12",
+     "accesorio": "12",
      "rir": "3",
-     "carga": "base",
-     "nota": "Base del mes"
+     "nota": "Arrancá con un peso que te deje el RIR indicado"
     },
     {
      "semana": 2,
      "series": 3,
-     "reps": "12",
+     "basico": "12",
+     "accesorio": "12-15",
      "rir": "3",
-     "carga": "sube",
-     "nota": "Menos repeticiones, más peso"
+     "nota": "Mismo peso, más repeticiones"
     },
     {
      "semana": 3,
      "series": 3,
-     "series_central_1": 4,
-     "reps": "10",
+     "basico": "12",
+     "accesorio": "15",
      "rir": "2",
-     "carga": "la más alta",
-     "nota": "La semana más intensa: +1 serie en el central 1"
+     "nota": "Subí el peso: la semana más intensa del mes"
     },
     {
      "semana": 4,
      "series": 3,
-     "reps": "13",
+     "basico": "10",
+     "accesorio": "10",
      "rir": "4",
-     "carga": "15 % menos que la semana 1",
-     "nota": "Descarga: carga y volumen 15 % por debajo de la semana 1"
+     "nota": "Descarga: 15 % menos de peso y de repeticiones"
     }
    ],
    "rutinas": {
@@ -3767,36 +3943,40 @@
       "centrales": [
        [
         {
-         "id": "hack",
-         "nombre": "Sentadilla hack"
-        },
-        {
          "id": "press_45_barra",
          "nombre": "Press inclinado con barra"
-        }
-       ],
-       [
-        {
-         "id": "jalones",
-         "nombre": "Jalón al pecho"
         },
         {
-         "id": "curl_isquio",
-         "nombre": "Curl de isquiotibiales sentado"
+         "id": "elevaciones_laterales",
+         "nombre": "Elevaciones laterales"
+        },
+        {
+         "id": "biceps_martillo",
+         "nombre": "Bíceps martillo"
         }
        ],
        [
         {
-         "id": "face_pull",
-         "nombre": "Face pull"
+         "id": "remo_45_barra",
+         "nombre": "Remo inclinado con barra"
         },
         {
          "id": "triceps_soga",
          "nombre": "Extensión de tríceps con soga"
         },
         {
-         "id": "press_pallof",
-         "nombre": "Press Pallof"
+         "id": "face_pull",
+         "nombre": "Face pull"
+        }
+       ],
+       [
+        {
+         "id": "press_militar_maquina",
+         "nombre": "Press de hombros en máquina"
+        },
+        {
+         "id": "biceps_polea",
+         "nombre": "Curl de bíceps en polea"
         }
        ]
       ],
@@ -3853,12 +4033,30 @@
       "centrales": [
        [
         {
-         "id": "pm_rumano_maquina",
-         "nombre": "Peso muerto rumano en máquina"
+         "id": "peso_muerto_barra",
+         "nombre": "Peso muerto con barra"
         },
         {
-         "id": "press_plano",
-         "nombre": "Press plano con barra"
+         "id": "hack",
+         "nombre": "Sentadilla hack"
+        },
+        {
+         "id": "ext_cuadriceps",
+         "nombre": "Extensión de cuádriceps"
+        }
+       ],
+       [
+        {
+         "id": "puente_peso",
+         "nombre": "Puente de glúteos con peso"
+        },
+        {
+         "id": "curl_isquio",
+         "nombre": "Curl de isquiotibiales sentado"
+        },
+        {
+         "id": "plancha_frontal",
+         "nombre": "Plancha frontal"
         }
        ],
        [
@@ -3867,22 +4065,8 @@
          "nombre": "Prensa"
         },
         {
-         "id": "remo_polea_baja",
-         "nombre": "Remo en polea baja"
-        }
-       ],
-       [
-        {
-         "id": "elevaciones_laterales",
-         "nombre": "Elevaciones laterales"
-        },
-        {
-         "id": "biceps_martillo",
-         "nombre": "Bíceps martillo"
-        },
-        {
-         "id": "plancha_lateral",
-         "nombre": "Plancha lateral"
+         "id": "bicho_alt",
+         "nombre": "Bicho muerto alternado"
         }
        ]
       ],
@@ -3943,32 +4127,40 @@
          "nombre": "Sentadilla con barra"
         },
         {
-         "id": "press_militar_maquina",
-         "nombre": "Press de hombros en máquina"
-        }
-       ],
-       [
-        {
-         "id": "peso_muerto_barra",
-         "nombre": "Peso muerto con barra"
+         "id": "jalones",
+         "nombre": "Jalón al pecho"
         },
         {
-         "id": "remo_45_barra",
-         "nombre": "Remo inclinado con barra"
+         "id": "mountain",
+         "nombre": "Mountain climber"
         }
        ],
        [
         {
-         "id": "ext_cuadriceps",
-         "nombre": "Extensión de cuádriceps"
+         "id": "press_plano",
+         "nombre": "Press plano con barra"
+        },
+        {
+         "id": "pm_rumano_maquina",
+         "nombre": "Peso muerto rumano en máquina"
         },
         {
          "id": "press_frances",
          "nombre": "Press francés con mancuernas"
         },
         {
-         "id": "bicho_muerto_disco",
-         "nombre": "Bicho muerto con disco"
+         "id": "plancha_lateral",
+         "nombre": "Plancha lateral"
+        }
+       ],
+       [
+        {
+         "id": "curl_biceps",
+         "nombre": "Curl de bíceps con mancuernas"
+        },
+        {
+         "id": "press_pallof",
+         "nombre": "Press Pallof"
         }
        ]
       ],
@@ -4008,43 +4200,54 @@
    "objetivo": "Más trabajo por minuto",
    "variante": 2,
    "descanso": {
-    "central_1": "45 s",
-    "resto": "45 s"
+    "ejercicio": "30 s",
+    "parte": "2 min"
+   },
+   "nombres": {
+    "casa": {
+     "A": "Cuerpo completo A",
+     "B": "Cuerpo completo B",
+     "C": "Cuerpo completo C"
+    },
+    "gimnasio": {
+     "A": "Tren superior",
+     "B": "Tren inferior",
+     "C": "Full body"
+    }
    },
    "extra": "Cardio al final: 30 min de caminata rápida, bici o elíptico, a un ritmo que te deje hablar.",
    "semanas": [
     {
      "semana": 1,
      "series": 3,
-     "reps": "12",
+     "basico": "10-12",
+     "accesorio": "12",
      "rir": "3",
-     "carga": "base",
-     "nota": "Base del mes"
+     "nota": "Arrancá con un peso que te deje el RIR indicado"
     },
     {
      "semana": 2,
      "series": 3,
-     "reps": "12",
+     "basico": "12",
+     "accesorio": "12-12",
      "rir": "2",
-     "carga": "sube",
-     "nota": "Menos repeticiones, más peso"
+     "nota": "Mismo peso, más repeticiones"
     },
     {
      "semana": 3,
      "series": 3,
-     "series_central_1": 4,
-     "reps": "10",
+     "basico": "12",
+     "accesorio": "12",
      "rir": "2",
-     "carga": "la más alta",
-     "nota": "La semana más intensa: +1 serie en el central 1"
+     "nota": "Subí el peso: la semana más intensa del mes"
     },
     {
      "semana": 4,
      "series": 3,
-     "reps": "10",
+     "basico": "10",
+     "accesorio": "10",
      "rir": "4",
-     "carga": "15 % menos que la semana 1",
-     "nota": "Descarga: carga y volumen 15 % por debajo de la semana 1"
+     "nota": "Descarga: 15 % menos de peso y de repeticiones"
     }
    ],
    "rutinas": {
@@ -4331,36 +4534,40 @@
       "centrales": [
        [
         {
-         "id": "hack",
-         "nombre": "Sentadilla hack"
-        },
-        {
          "id": "press_45_barra",
          "nombre": "Press inclinado con barra"
-        }
-       ],
-       [
-        {
-         "id": "jalones",
-         "nombre": "Jalón al pecho"
         },
         {
-         "id": "curl_isquio",
-         "nombre": "Curl de isquiotibiales sentado"
+         "id": "elevaciones_laterales",
+         "nombre": "Elevaciones laterales"
+        },
+        {
+         "id": "biceps_martillo",
+         "nombre": "Bíceps martillo"
         }
        ],
        [
         {
-         "id": "face_pull",
-         "nombre": "Face pull"
+         "id": "remo_45_barra",
+         "nombre": "Remo inclinado con barra"
         },
         {
          "id": "triceps_soga",
          "nombre": "Extensión de tríceps con soga"
         },
         {
-         "id": "press_pallof",
-         "nombre": "Press Pallof"
+         "id": "face_pull",
+         "nombre": "Face pull"
+        }
+       ],
+       [
+        {
+         "id": "press_militar_maquina",
+         "nombre": "Press de hombros en máquina"
+        },
+        {
+         "id": "biceps_polea",
+         "nombre": "Curl de bíceps en polea"
         }
        ]
       ],
@@ -4417,12 +4624,30 @@
       "centrales": [
        [
         {
-         "id": "pm_rumano_maquina",
-         "nombre": "Peso muerto rumano en máquina"
+         "id": "peso_muerto_barra",
+         "nombre": "Peso muerto con barra"
         },
         {
-         "id": "press_plano",
-         "nombre": "Press plano con barra"
+         "id": "hack",
+         "nombre": "Sentadilla hack"
+        },
+        {
+         "id": "ext_cuadriceps",
+         "nombre": "Extensión de cuádriceps"
+        }
+       ],
+       [
+        {
+         "id": "puente_peso",
+         "nombre": "Puente de glúteos con peso"
+        },
+        {
+         "id": "curl_isquio",
+         "nombre": "Curl de isquiotibiales sentado"
+        },
+        {
+         "id": "plancha_frontal",
+         "nombre": "Plancha frontal"
         }
        ],
        [
@@ -4431,22 +4656,8 @@
          "nombre": "Prensa"
         },
         {
-         "id": "remo_polea_baja",
-         "nombre": "Remo en polea baja"
-        }
-       ],
-       [
-        {
-         "id": "elevaciones_laterales",
-         "nombre": "Elevaciones laterales"
-        },
-        {
-         "id": "biceps_martillo",
-         "nombre": "Bíceps martillo"
-        },
-        {
-         "id": "plancha_lateral",
-         "nombre": "Plancha lateral"
+         "id": "bicho_alt",
+         "nombre": "Bicho muerto alternado"
         }
        ]
       ],
@@ -4507,32 +4718,40 @@
          "nombre": "Sentadilla con barra"
         },
         {
-         "id": "press_militar_maquina",
-         "nombre": "Press de hombros en máquina"
-        }
-       ],
-       [
-        {
-         "id": "peso_muerto_barra",
-         "nombre": "Peso muerto con barra"
+         "id": "jalones",
+         "nombre": "Jalón al pecho"
         },
         {
-         "id": "remo_45_barra",
-         "nombre": "Remo inclinado con barra"
+         "id": "mountain",
+         "nombre": "Mountain climber"
         }
        ],
        [
         {
-         "id": "ext_cuadriceps",
-         "nombre": "Extensión de cuádriceps"
+         "id": "press_plano",
+         "nombre": "Press plano con barra"
+        },
+        {
+         "id": "pm_rumano_maquina",
+         "nombre": "Peso muerto rumano en máquina"
         },
         {
          "id": "press_frances",
          "nombre": "Press francés con mancuernas"
         },
         {
-         "id": "bicho_muerto_disco",
-         "nombre": "Bicho muerto con disco"
+         "id": "plancha_lateral",
+         "nombre": "Plancha lateral"
+        }
+       ],
+       [
+        {
+         "id": "curl_biceps",
+         "nombre": "Curl de bíceps con mancuernas"
+        },
+        {
+         "id": "press_pallof",
+         "nombre": "Press Pallof"
         }
        ]
       ],
@@ -4572,43 +4791,54 @@
    "objetivo": "Cuidar el músculo con cargas altas",
    "variante": 2,
    "descanso": {
-    "central_1": "90 s",
-    "resto": "45 s"
+    "ejercicio": "30 s",
+    "parte": "2 min"
+   },
+   "nombres": {
+    "casa": {
+     "A": "Cuerpo completo A",
+     "B": "Cuerpo completo B",
+     "C": "Cuerpo completo C"
+    },
+    "gimnasio": {
+     "A": "Tren superior",
+     "B": "Tren inferior",
+     "C": "Full body"
+    }
    },
    "extra": "Cardio al final: 30 min de caminata rápida, bici o elíptico, a un ritmo que te deje hablar.",
    "semanas": [
     {
      "semana": 1,
-     "series": 4,
-     "reps": "10",
+     "series": 3,
+     "basico": "6-8",
+     "accesorio": "8",
      "rir": "3",
-     "carga": "base",
-     "nota": "Base del mes"
+     "nota": "Arrancá con un peso que te deje el RIR indicado"
     },
     {
      "semana": 2,
-     "series": 4,
-     "reps": "8",
+     "series": 3,
+     "basico": "8",
+     "accesorio": "8-10",
      "rir": "2",
-     "carga": "sube",
-     "nota": "Menos repeticiones, más peso"
+     "nota": "Mismo peso, más repeticiones"
     },
     {
      "semana": 3,
-     "series": 4,
-     "series_central_1": 5,
-     "reps": "6",
+     "series": 3,
+     "basico": "8",
+     "accesorio": "10",
      "rir": "2",
-     "carga": "la más alta",
-     "nota": "La semana más intensa: +1 serie en el central 1"
+     "nota": "Subí el peso: la semana más intensa del mes"
     },
     {
      "semana": 4,
-     "series": 4,
-     "reps": "8",
+     "series": 3,
+     "basico": "7",
+     "accesorio": "7",
      "rir": "4",
-     "carga": "15 % menos que la semana 1",
-     "nota": "Descarga: carga y volumen 15 % por debajo de la semana 1"
+     "nota": "Descarga: 15 % menos de peso y de repeticiones"
     }
    ],
    "rutinas": {
@@ -4895,36 +5125,40 @@
       "centrales": [
        [
         {
-         "id": "hack",
-         "nombre": "Sentadilla hack"
-        },
-        {
          "id": "press_45_barra",
          "nombre": "Press inclinado con barra"
-        }
-       ],
-       [
-        {
-         "id": "jalones",
-         "nombre": "Jalón al pecho"
         },
         {
-         "id": "curl_isquio",
-         "nombre": "Curl de isquiotibiales sentado"
+         "id": "elevaciones_laterales",
+         "nombre": "Elevaciones laterales"
+        },
+        {
+         "id": "biceps_martillo",
+         "nombre": "Bíceps martillo"
         }
        ],
        [
         {
-         "id": "face_pull",
-         "nombre": "Face pull"
+         "id": "remo_45_barra",
+         "nombre": "Remo inclinado con barra"
         },
         {
          "id": "triceps_soga",
          "nombre": "Extensión de tríceps con soga"
         },
         {
-         "id": "press_pallof",
-         "nombre": "Press Pallof"
+         "id": "face_pull",
+         "nombre": "Face pull"
+        }
+       ],
+       [
+        {
+         "id": "press_militar_maquina",
+         "nombre": "Press de hombros en máquina"
+        },
+        {
+         "id": "biceps_polea",
+         "nombre": "Curl de bíceps en polea"
         }
        ]
       ],
@@ -4981,12 +5215,30 @@
       "centrales": [
        [
         {
-         "id": "pm_rumano_maquina",
-         "nombre": "Peso muerto rumano en máquina"
+         "id": "peso_muerto_barra",
+         "nombre": "Peso muerto con barra"
         },
         {
-         "id": "press_plano",
-         "nombre": "Press plano con barra"
+         "id": "hack",
+         "nombre": "Sentadilla hack"
+        },
+        {
+         "id": "ext_cuadriceps",
+         "nombre": "Extensión de cuádriceps"
+        }
+       ],
+       [
+        {
+         "id": "puente_peso",
+         "nombre": "Puente de glúteos con peso"
+        },
+        {
+         "id": "curl_isquio",
+         "nombre": "Curl de isquiotibiales sentado"
+        },
+        {
+         "id": "plancha_frontal",
+         "nombre": "Plancha frontal"
         }
        ],
        [
@@ -4995,22 +5247,8 @@
          "nombre": "Prensa"
         },
         {
-         "id": "remo_polea_baja",
-         "nombre": "Remo en polea baja"
-        }
-       ],
-       [
-        {
-         "id": "elevaciones_laterales",
-         "nombre": "Elevaciones laterales"
-        },
-        {
-         "id": "biceps_martillo",
-         "nombre": "Bíceps martillo"
-        },
-        {
-         "id": "plancha_lateral",
-         "nombre": "Plancha lateral"
+         "id": "bicho_alt",
+         "nombre": "Bicho muerto alternado"
         }
        ]
       ],
@@ -5071,32 +5309,40 @@
          "nombre": "Sentadilla con barra"
         },
         {
-         "id": "press_militar_maquina",
-         "nombre": "Press de hombros en máquina"
-        }
-       ],
-       [
-        {
-         "id": "peso_muerto_barra",
-         "nombre": "Peso muerto con barra"
+         "id": "jalones",
+         "nombre": "Jalón al pecho"
         },
         {
-         "id": "remo_45_barra",
-         "nombre": "Remo inclinado con barra"
+         "id": "mountain",
+         "nombre": "Mountain climber"
         }
        ],
        [
         {
-         "id": "ext_cuadriceps",
-         "nombre": "Extensión de cuádriceps"
+         "id": "press_plano",
+         "nombre": "Press plano con barra"
+        },
+        {
+         "id": "pm_rumano_maquina",
+         "nombre": "Peso muerto rumano en máquina"
         },
         {
          "id": "press_frances",
          "nombre": "Press francés con mancuernas"
         },
         {
-         "id": "bicho_muerto_disco",
-         "nombre": "Bicho muerto con disco"
+         "id": "plancha_lateral",
+         "nombre": "Plancha lateral"
+        }
+       ],
+       [
+        {
+         "id": "curl_biceps",
+         "nombre": "Curl de bíceps con mancuernas"
+        },
+        {
+         "id": "press_pallof",
+         "nombre": "Press Pallof"
         }
        ]
       ],
@@ -5136,43 +5382,54 @@
    "objetivo": "El mes con más gasto del año",
    "variante": 2,
    "descanso": {
-    "central_1": "30 s",
-    "resto": "45 s"
+    "ejercicio": "30 s",
+    "parte": "2 min"
+   },
+   "nombres": {
+    "casa": {
+     "A": "Cuerpo completo A",
+     "B": "Cuerpo completo B",
+     "C": "Cuerpo completo C"
+    },
+    "gimnasio": {
+     "A": "Tren superior",
+     "B": "Tren inferior",
+     "C": "Full body"
+    }
    },
    "extra": "Cardio al final: 30 min de caminata rápida, bici o elíptico, a un ritmo que te deje hablar.",
    "semanas": [
     {
      "semana": 1,
      "series": 3,
-     "reps": "15",
+     "basico": "12-15",
+     "accesorio": "15",
      "rir": "3",
-     "carga": "base",
-     "nota": "Base del mes"
+     "nota": "Arrancá con un peso que te deje el RIR indicado"
     },
     {
      "semana": 2,
      "series": 3,
-     "reps": "15",
+     "basico": "15",
+     "accesorio": "15-15",
      "rir": "2",
-     "carga": "sube",
-     "nota": "Menos repeticiones, más peso"
+     "nota": "Mismo peso, más repeticiones"
     },
     {
      "semana": 3,
      "series": 3,
-     "series_central_1": 4,
-     "reps": "12",
+     "basico": "15",
+     "accesorio": "15",
      "rir": "2",
-     "carga": "la más alta",
-     "nota": "La semana más intensa: +1 serie en el central 1"
+     "nota": "Subí el peso: la semana más intensa del mes"
     },
     {
      "semana": 4,
      "series": 3,
-     "reps": "13",
+     "basico": "13",
+     "accesorio": "13",
      "rir": "4",
-     "carga": "15 % menos que la semana 1",
-     "nota": "Descarga: carga y volumen 15 % por debajo de la semana 1"
+     "nota": "Descarga: 15 % menos de peso y de repeticiones"
     }
    ],
    "rutinas": {
@@ -5459,36 +5716,40 @@
       "centrales": [
        [
         {
-         "id": "hack",
-         "nombre": "Sentadilla hack"
-        },
-        {
          "id": "press_45_barra",
          "nombre": "Press inclinado con barra"
-        }
-       ],
-       [
-        {
-         "id": "jalones",
-         "nombre": "Jalón al pecho"
         },
         {
-         "id": "curl_isquio",
-         "nombre": "Curl de isquiotibiales sentado"
+         "id": "elevaciones_laterales",
+         "nombre": "Elevaciones laterales"
+        },
+        {
+         "id": "biceps_martillo",
+         "nombre": "Bíceps martillo"
         }
        ],
        [
         {
-         "id": "face_pull",
-         "nombre": "Face pull"
+         "id": "remo_45_barra",
+         "nombre": "Remo inclinado con barra"
         },
         {
          "id": "triceps_soga",
          "nombre": "Extensión de tríceps con soga"
         },
         {
-         "id": "press_pallof",
-         "nombre": "Press Pallof"
+         "id": "face_pull",
+         "nombre": "Face pull"
+        }
+       ],
+       [
+        {
+         "id": "press_militar_maquina",
+         "nombre": "Press de hombros en máquina"
+        },
+        {
+         "id": "biceps_polea",
+         "nombre": "Curl de bíceps en polea"
         }
        ]
       ],
@@ -5545,12 +5806,30 @@
       "centrales": [
        [
         {
-         "id": "pm_rumano_maquina",
-         "nombre": "Peso muerto rumano en máquina"
+         "id": "peso_muerto_barra",
+         "nombre": "Peso muerto con barra"
         },
         {
-         "id": "press_plano",
-         "nombre": "Press plano con barra"
+         "id": "hack",
+         "nombre": "Sentadilla hack"
+        },
+        {
+         "id": "ext_cuadriceps",
+         "nombre": "Extensión de cuádriceps"
+        }
+       ],
+       [
+        {
+         "id": "puente_peso",
+         "nombre": "Puente de glúteos con peso"
+        },
+        {
+         "id": "curl_isquio",
+         "nombre": "Curl de isquiotibiales sentado"
+        },
+        {
+         "id": "plancha_frontal",
+         "nombre": "Plancha frontal"
         }
        ],
        [
@@ -5559,22 +5838,8 @@
          "nombre": "Prensa"
         },
         {
-         "id": "remo_polea_baja",
-         "nombre": "Remo en polea baja"
-        }
-       ],
-       [
-        {
-         "id": "elevaciones_laterales",
-         "nombre": "Elevaciones laterales"
-        },
-        {
-         "id": "biceps_martillo",
-         "nombre": "Bíceps martillo"
-        },
-        {
-         "id": "plancha_lateral",
-         "nombre": "Plancha lateral"
+         "id": "bicho_alt",
+         "nombre": "Bicho muerto alternado"
         }
        ]
       ],
@@ -5635,32 +5900,40 @@
          "nombre": "Sentadilla con barra"
         },
         {
-         "id": "press_militar_maquina",
-         "nombre": "Press de hombros en máquina"
-        }
-       ],
-       [
-        {
-         "id": "peso_muerto_barra",
-         "nombre": "Peso muerto con barra"
+         "id": "jalones",
+         "nombre": "Jalón al pecho"
         },
         {
-         "id": "remo_45_barra",
-         "nombre": "Remo inclinado con barra"
+         "id": "mountain",
+         "nombre": "Mountain climber"
         }
        ],
        [
         {
-         "id": "ext_cuadriceps",
-         "nombre": "Extensión de cuádriceps"
+         "id": "press_plano",
+         "nombre": "Press plano con barra"
+        },
+        {
+         "id": "pm_rumano_maquina",
+         "nombre": "Peso muerto rumano en máquina"
         },
         {
          "id": "press_frances",
          "nombre": "Press francés con mancuernas"
         },
         {
-         "id": "bicho_muerto_disco",
-         "nombre": "Bicho muerto con disco"
+         "id": "plancha_lateral",
+         "nombre": "Plancha lateral"
+        }
+       ],
+       [
+        {
+         "id": "curl_biceps",
+         "nombre": "Curl de bíceps con mancuernas"
+        },
+        {
+         "id": "press_pallof",
+         "nombre": "Press Pallof"
         }
        ]
       ],
@@ -5700,43 +5973,54 @@
    "objetivo": "Sostener el ritmo con más series",
    "variante": 2,
    "descanso": {
-    "central_1": "45 s",
-    "resto": "45 s"
+    "ejercicio": "30 s",
+    "parte": "2 min"
+   },
+   "nombres": {
+    "casa": {
+     "A": "Cuerpo completo A",
+     "B": "Cuerpo completo B",
+     "C": "Cuerpo completo C"
+    },
+    "gimnasio": {
+     "A": "Tren superior",
+     "B": "Tren inferior",
+     "C": "Full body"
+    }
    },
    "extra": "Cardio al final: 30 min de caminata rápida, bici o elíptico, a un ritmo que te deje hablar.",
    "semanas": [
     {
      "semana": 1,
-     "series": 4,
-     "reps": "12",
+     "series": 3,
+     "basico": "10-10",
+     "accesorio": "10",
      "rir": "2",
-     "carga": "base",
-     "nota": "Base del mes"
+     "nota": "Arrancá con un peso que te deje el RIR indicado"
     },
     {
      "semana": 2,
-     "series": 4,
-     "reps": "10",
+     "series": 3,
+     "basico": "10",
+     "accesorio": "10-12",
      "rir": "2",
-     "carga": "sube",
-     "nota": "Menos repeticiones, más peso"
+     "nota": "Mismo peso, más repeticiones"
     },
     {
      "semana": 3,
-     "series": 4,
-     "series_central_1": 5,
-     "reps": "10",
+     "series": 3,
+     "basico": "10",
+     "accesorio": "12",
      "rir": "2",
-     "carga": "la más alta",
-     "nota": "La semana más intensa: +1 serie en el central 1"
+     "nota": "Subí el peso: la semana más intensa del mes"
     },
     {
      "semana": 4,
-     "series": 4,
-     "reps": "10",
+     "series": 3,
+     "basico": "8",
+     "accesorio": "8",
      "rir": "4",
-     "carga": "15 % menos que la semana 1",
-     "nota": "Descarga: carga y volumen 15 % por debajo de la semana 1"
+     "nota": "Descarga: 15 % menos de peso y de repeticiones"
     }
    ],
    "rutinas": {
@@ -6023,36 +6307,40 @@
       "centrales": [
        [
         {
-         "id": "hack",
-         "nombre": "Sentadilla hack"
-        },
-        {
          "id": "press_45_barra",
          "nombre": "Press inclinado con barra"
-        }
-       ],
-       [
-        {
-         "id": "jalones",
-         "nombre": "Jalón al pecho"
         },
         {
-         "id": "curl_isquio",
-         "nombre": "Curl de isquiotibiales sentado"
+         "id": "elevaciones_laterales",
+         "nombre": "Elevaciones laterales"
+        },
+        {
+         "id": "biceps_martillo",
+         "nombre": "Bíceps martillo"
         }
        ],
        [
         {
-         "id": "face_pull",
-         "nombre": "Face pull"
+         "id": "remo_45_barra",
+         "nombre": "Remo inclinado con barra"
         },
         {
          "id": "triceps_soga",
          "nombre": "Extensión de tríceps con soga"
         },
         {
-         "id": "press_pallof",
-         "nombre": "Press Pallof"
+         "id": "face_pull",
+         "nombre": "Face pull"
+        }
+       ],
+       [
+        {
+         "id": "press_militar_maquina",
+         "nombre": "Press de hombros en máquina"
+        },
+        {
+         "id": "biceps_polea",
+         "nombre": "Curl de bíceps en polea"
         }
        ]
       ],
@@ -6109,12 +6397,30 @@
       "centrales": [
        [
         {
-         "id": "pm_rumano_maquina",
-         "nombre": "Peso muerto rumano en máquina"
+         "id": "peso_muerto_barra",
+         "nombre": "Peso muerto con barra"
         },
         {
-         "id": "press_plano",
-         "nombre": "Press plano con barra"
+         "id": "hack",
+         "nombre": "Sentadilla hack"
+        },
+        {
+         "id": "ext_cuadriceps",
+         "nombre": "Extensión de cuádriceps"
+        }
+       ],
+       [
+        {
+         "id": "puente_peso",
+         "nombre": "Puente de glúteos con peso"
+        },
+        {
+         "id": "curl_isquio",
+         "nombre": "Curl de isquiotibiales sentado"
+        },
+        {
+         "id": "plancha_frontal",
+         "nombre": "Plancha frontal"
         }
        ],
        [
@@ -6123,22 +6429,8 @@
          "nombre": "Prensa"
         },
         {
-         "id": "remo_polea_baja",
-         "nombre": "Remo en polea baja"
-        }
-       ],
-       [
-        {
-         "id": "elevaciones_laterales",
-         "nombre": "Elevaciones laterales"
-        },
-        {
-         "id": "biceps_martillo",
-         "nombre": "Bíceps martillo"
-        },
-        {
-         "id": "plancha_lateral",
-         "nombre": "Plancha lateral"
+         "id": "bicho_alt",
+         "nombre": "Bicho muerto alternado"
         }
        ]
       ],
@@ -6199,32 +6491,40 @@
          "nombre": "Sentadilla con barra"
         },
         {
-         "id": "press_militar_maquina",
-         "nombre": "Press de hombros en máquina"
-        }
-       ],
-       [
-        {
-         "id": "peso_muerto_barra",
-         "nombre": "Peso muerto con barra"
+         "id": "jalones",
+         "nombre": "Jalón al pecho"
         },
         {
-         "id": "remo_45_barra",
-         "nombre": "Remo inclinado con barra"
+         "id": "mountain",
+         "nombre": "Mountain climber"
         }
        ],
        [
         {
-         "id": "ext_cuadriceps",
-         "nombre": "Extensión de cuádriceps"
+         "id": "press_plano",
+         "nombre": "Press plano con barra"
+        },
+        {
+         "id": "pm_rumano_maquina",
+         "nombre": "Peso muerto rumano en máquina"
         },
         {
          "id": "press_frances",
          "nombre": "Press francés con mancuernas"
         },
         {
-         "id": "bicho_muerto_disco",
-         "nombre": "Bicho muerto con disco"
+         "id": "plancha_lateral",
+         "nombre": "Plancha lateral"
+        }
+       ],
+       [
+        {
+         "id": "curl_biceps",
+         "nombre": "Curl de bíceps con mancuernas"
+        },
+        {
+         "id": "press_pallof",
+         "nombre": "Press Pallof"
         }
        ]
       ],
@@ -6264,43 +6564,54 @@
    "objetivo": "Sostener lo logrado y medir el año",
    "variante": 2,
    "descanso": {
-    "central_1": "60 s",
-    "resto": "45 s"
+    "ejercicio": "30 s",
+    "parte": "2 min"
+   },
+   "nombres": {
+    "casa": {
+     "A": "Cuerpo completo A",
+     "B": "Cuerpo completo B",
+     "C": "Cuerpo completo C"
+    },
+    "gimnasio": {
+     "A": "Tren superior",
+     "B": "Tren inferior",
+     "C": "Full body"
+    }
    },
    "extra": "Cardio al final: 30 min de caminata rápida, bici o elíptico, a un ritmo que te deje hablar.",
    "semanas": [
     {
      "semana": 1,
      "series": 3,
-     "reps": "12",
+     "basico": "8-10",
+     "accesorio": "10",
      "rir": "3",
-     "carga": "base",
-     "nota": "Base del mes"
+     "nota": "Arrancá con un peso que te deje el RIR indicado"
     },
     {
      "semana": 2,
      "series": 3,
-     "reps": "10",
+     "basico": "10",
+     "accesorio": "10-12",
      "rir": "3",
-     "carga": "sube",
-     "nota": "Menos repeticiones, más peso"
+     "nota": "Mismo peso, más repeticiones"
     },
     {
      "semana": 3,
      "series": 3,
-     "series_central_1": 4,
-     "reps": "8",
+     "basico": "10",
+     "accesorio": "12",
      "rir": "2",
-     "carga": "la más alta",
-     "nota": "La semana más intensa: +1 serie en el central 1"
+     "nota": "Subí el peso: la semana más intensa del mes"
     },
     {
      "semana": 4,
      "series": 3,
-     "reps": "10",
+     "basico": "8",
+     "accesorio": "8",
      "rir": "4",
-     "carga": "15 % menos que la semana 1",
-     "nota": "Descarga: carga y volumen 15 % por debajo de la semana 1"
+     "nota": "Descarga: 15 % menos de peso y de repeticiones"
     }
    ],
    "rutinas": {
@@ -6587,36 +6898,40 @@
       "centrales": [
        [
         {
-         "id": "hack",
-         "nombre": "Sentadilla hack"
-        },
-        {
          "id": "press_45_barra",
          "nombre": "Press inclinado con barra"
-        }
-       ],
-       [
-        {
-         "id": "jalones",
-         "nombre": "Jalón al pecho"
         },
         {
-         "id": "curl_isquio",
-         "nombre": "Curl de isquiotibiales sentado"
+         "id": "elevaciones_laterales",
+         "nombre": "Elevaciones laterales"
+        },
+        {
+         "id": "biceps_martillo",
+         "nombre": "Bíceps martillo"
         }
        ],
        [
         {
-         "id": "face_pull",
-         "nombre": "Face pull"
+         "id": "remo_45_barra",
+         "nombre": "Remo inclinado con barra"
         },
         {
          "id": "triceps_soga",
          "nombre": "Extensión de tríceps con soga"
         },
         {
-         "id": "press_pallof",
-         "nombre": "Press Pallof"
+         "id": "face_pull",
+         "nombre": "Face pull"
+        }
+       ],
+       [
+        {
+         "id": "press_militar_maquina",
+         "nombre": "Press de hombros en máquina"
+        },
+        {
+         "id": "biceps_polea",
+         "nombre": "Curl de bíceps en polea"
         }
        ]
       ],
@@ -6673,12 +6988,30 @@
       "centrales": [
        [
         {
-         "id": "pm_rumano_maquina",
-         "nombre": "Peso muerto rumano en máquina"
+         "id": "peso_muerto_barra",
+         "nombre": "Peso muerto con barra"
         },
         {
-         "id": "press_plano",
-         "nombre": "Press plano con barra"
+         "id": "hack",
+         "nombre": "Sentadilla hack"
+        },
+        {
+         "id": "ext_cuadriceps",
+         "nombre": "Extensión de cuádriceps"
+        }
+       ],
+       [
+        {
+         "id": "puente_peso",
+         "nombre": "Puente de glúteos con peso"
+        },
+        {
+         "id": "curl_isquio",
+         "nombre": "Curl de isquiotibiales sentado"
+        },
+        {
+         "id": "plancha_frontal",
+         "nombre": "Plancha frontal"
         }
        ],
        [
@@ -6687,22 +7020,8 @@
          "nombre": "Prensa"
         },
         {
-         "id": "remo_polea_baja",
-         "nombre": "Remo en polea baja"
-        }
-       ],
-       [
-        {
-         "id": "elevaciones_laterales",
-         "nombre": "Elevaciones laterales"
-        },
-        {
-         "id": "biceps_martillo",
-         "nombre": "Bíceps martillo"
-        },
-        {
-         "id": "plancha_lateral",
-         "nombre": "Plancha lateral"
+         "id": "bicho_alt",
+         "nombre": "Bicho muerto alternado"
         }
        ]
       ],
@@ -6763,32 +7082,40 @@
          "nombre": "Sentadilla con barra"
         },
         {
-         "id": "press_militar_maquina",
-         "nombre": "Press de hombros en máquina"
-        }
-       ],
-       [
-        {
-         "id": "peso_muerto_barra",
-         "nombre": "Peso muerto con barra"
+         "id": "jalones",
+         "nombre": "Jalón al pecho"
         },
         {
-         "id": "remo_45_barra",
-         "nombre": "Remo inclinado con barra"
+         "id": "mountain",
+         "nombre": "Mountain climber"
         }
        ],
        [
         {
-         "id": "ext_cuadriceps",
-         "nombre": "Extensión de cuádriceps"
+         "id": "press_plano",
+         "nombre": "Press plano con barra"
+        },
+        {
+         "id": "pm_rumano_maquina",
+         "nombre": "Peso muerto rumano en máquina"
         },
         {
          "id": "press_frances",
          "nombre": "Press francés con mancuernas"
         },
         {
-         "id": "bicho_muerto_disco",
-         "nombre": "Bicho muerto con disco"
+         "id": "plancha_lateral",
+         "nombre": "Plancha lateral"
+        }
+       ],
+       [
+        {
+         "id": "curl_biceps",
+         "nombre": "Curl de bíceps con mancuernas"
+        },
+        {
+         "id": "press_pallof",
+         "nombre": "Press Pallof"
         }
        ]
       ],
