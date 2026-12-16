@@ -67,9 +67,33 @@ body.wiz{padding-bottom:170px}
 .kpi{background:#fff;border:1px solid var(--m40-borde);border-radius:14px;padding:14px;text-align:center}
 .kpi b{display:block;font-size:26px;font-weight:900}.kpi span{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--m40-gris)}
 nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--m40-borde);display:flex;justify-content:space-around;padding:8px 6px calc(8px + env(safe-area-inset-bottom));z-index:6}
-nav button{flex:1;border:0;background:none;padding:8px 4px;border-radius:10px;font-weight:800;font-size:13px;color:var(--m40-gris);cursor:pointer}
+nav button{flex:1;border:0;background:none;padding:8px 2px;border-radius:10px;font-weight:800;font-size:12px;color:var(--m40-gris);cursor:pointer}
 nav button.on{background:var(--m40-negro);color:#fff}
 .hide{display:none!important}
+.cal-h{display:flex;align-items:center;justify-content:space-between;margin:6px 0 4px}
+.cal-h button{width:44px;height:44px;border-radius:12px;border:2px solid var(--m40-borde);background:#fff;font-size:20px;font-weight:900;cursor:pointer}
+.cal-h b{font-size:20px;font-weight:900}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:8px}
+.cal .dn{font-size:11px;font-weight:800;color:var(--m40-gris);text-align:center;letter-spacing:.06em}
+.cal .d{aspect-ratio:1;border-radius:10px;background:#fff;border:1px solid var(--m40-borde);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:13px;font-weight:700;position:relative}
+.cal .d.out{background:transparent;border-color:transparent;color:var(--m40-borde)}
+.cal .d.w1,.cal .d.w2{background:#fff}.cal .d.w3{background:#FCE9E9}.cal .d.w4{background:#EEF0F2}
+.cal .d.hoy{box-shadow:0 0 0 2px var(--m40-negro)}
+.cal .d.ok{background:linear-gradient(135deg,var(--m40-rojo),var(--m40-rojo-oscuro));color:#fff;border-color:transparent}
+.cal .d.ok i{font-style:normal;font-size:11px;font-weight:900;opacity:.9}
+.ley{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;font-size:12px;color:var(--m40-gris)}
+.ley span{display:flex;align-items:center;gap:5px}.ley i{width:14px;height:14px;border-radius:4px;display:inline-block;border:1px solid var(--m40-borde)}
+.barra{height:12px;border-radius:99px;background:var(--m40-gris-claro);overflow:hidden;margin-top:8px}.barra i{display:block;height:100%;background:linear-gradient(90deg,var(--m40-rojo),var(--m40-rojo-oscuro));border-radius:99px;transition:width .8s}
+.tabs{display:flex;gap:6px;margin:4px 0 8px}.tabs button{flex:1;padding:9px;border-radius:10px;border:2px solid var(--m40-borde);background:#fff;font-weight:800;cursor:pointer}
+.tabs button.on{background:var(--m40-negro);color:#fff;border-color:var(--m40-negro)}
+svg.ch{width:100%;height:auto;display:block}
+svg.ch .ln{fill:none;stroke:var(--m40-rojo);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1000;stroke-dashoffset:1000;animation:dib 1.2s ease forwards}
+svg.ch .ar{fill:url(#gr);opacity:0;animation:apa .8s .5s forwards}
+svg.ch .pt{fill:#fff;stroke:var(--m40-rojo);stroke-width:2.5}
+svg.ch .br{fill:var(--m40-rojo);transform-origin:bottom;transform-box:fill-box;animation:sub .7s ease backwards}
+svg.ch text{font-size:10px;fill:var(--m40-gris);font-family:inherit}svg.ch .gl{stroke:var(--m40-borde);stroke-width:1}
+@keyframes dib{to{stroke-dashoffset:0}}@keyframes apa{to{opacity:.35}}@keyframes sub{from{transform:scaleY(0)}}
+@media (prefers-reduced-motion:reduce){svg.ch .ln,svg.ch .ar,svg.ch .br{animation:none;stroke-dashoffset:0;opacity:1}}
 .toast{pointer-events:none;position:fixed;left:50%;bottom:150px;transform:translateX(-50%);background:var(--m40-negro);color:#fff;padding:10px 18px;border-radius:999px;font-weight:700;opacity:0;transition:.3s;z-index:9}
 .toast.on{opacity:1}
 .err{color:var(--m40-rojo);font-weight:700;font-size:14px;margin-top:8px}
@@ -79,7 +103,7 @@ nav button.on{background:var(--m40-negro);color:#fff}
 <div class="top"><div><img src="/*LOGO*/" alt="RENOVA"><br><b>MÉTODO 40</b></div><div class="who" id="who"></div></div>
 <main id="app"></main>
 <nav id="nav" class="hide">
-  <button data-v="hoy">Hoy</button><button data-v="dolores">Dolores</button><button data-v="progreso">Progreso</button><button data-v="perfil">Perfil</button>
+  <button data-v="hoy">Hoy</button><button data-v="calendario">Calendario</button><button data-v="progreso">Progreso</button><button data-v="dolores">Dolores</button><button data-v="perfil">Perfil</button>
 </nav>
 <div class="toast" id="toast"></div>
 <script>
@@ -139,7 +163,7 @@ function render() {
   document.body.classList.remove("wiz");
   if (!S.ok) return gate();
   if (!S.perfil) return onboarding();
-  ({hoy, dolores, progreso, perfil})[vista]();
+  ({hoy, calendario, dolores, progreso, perfil})[vista]();
   scrollTo(0, 0);
 }
 
@@ -280,25 +304,94 @@ function dolores() {
   });
 }
 
+function linea(pts, unidad) {
+  if (pts.length < 2) return `<p class="muted">Cargá al menos 2 mediciones para ver el gráfico.</p>`;
+  const W = 320, H = 170, L = 34, R = 10, T = 14, B = 26;
+  const ys = pts.map(p => p.v), mn = Math.min(...ys), mx = Math.max(...ys), pad = Math.max(0.5, (mx - mn) * 0.15);
+  const y0 = mn - pad, y1 = mx + pad, X = i => L + i * (W - L - R) / (pts.length - 1), Y = v => T + (y1 - v) * (H - T - B) / (y1 - y0);
+  const d = pts.map((p, i) => `${i ? "L" : "M"}${X(i).toFixed(1)},${Y(p.v).toFixed(1)}`).join("");
+  const grid = [0, .5, 1].map(f => { const v = y0 + (y1 - y0) * f; return `<line class="gl" x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}"/><text x="2" y="${Y(v) + 3}">${v.toFixed(1)}</text>`; }).join("");
+  const lab = pts.map((p, i) => (i === 0 || i === pts.length - 1 || pts.length < 6) ? `<text x="${X(i)}" y="${H - 6}" text-anchor="${i === 0 ? "start" : i === pts.length - 1 ? "end" : "middle"}">${p.f.slice(5).split("-").reverse().join("/")}</text>` : "").join("");
+  const u = pts[pts.length - 1].v - pts[0].v;
+  return `<svg class="ch" viewBox="0 0 ${W} ${H}" role="img" aria-label="Evolución en ${unidad}"><defs><linearGradient id="gr" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#D62828"/><stop offset="1" stop-color="#D62828" stop-opacity="0"/></linearGradient></defs>
+    ${grid}<path class="ar" d="${d}L${X(pts.length - 1)},${H - B}L${X(0)},${H - B}Z"/><path class="ln" d="${d}"/>
+    ${pts.map((p, i) => `<circle class="pt" cx="${X(i)}" cy="${Y(p.v)}" r="${i === pts.length - 1 ? 5 : 3.5}"/>`).join("")}${lab}</svg>
+    <p class="muted" style="text-align:center;margin-top:4px">Desde el inicio: <b style="color:var(--m40-negro)">${u > 0 ? "+" : ""}${u.toFixed(1)} ${unidad}</b></p>`;
+}
+function barras(vals, labels, meta) {
+  const W = 320, H = 150, B = 24, T = 10, mx = Math.max(meta, ...vals, 1), bw = (W - 20) / vals.length;
+  const Y = v => T + (mx - v) * (H - T - B) / mx;
+  return `<svg class="ch" viewBox="0 0 ${W} ${H}" role="img" aria-label="Sesiones por semana">
+    <line class="gl" x1="10" x2="${W - 10}" y1="${Y(meta)}" y2="${Y(meta)}" stroke-dasharray="4 4"/><text x="12" y="${Y(meta) - 4}">meta ${meta}</text>
+    ${vals.map((v, i) => `<rect class="br" style="animation-delay:${i * 70}ms" x="${10 + i * bw + 5}" y="${Y(v)}" width="${bw - 10}" height="${Math.max(0, H - B - Y(v))}" rx="5"/>
+      <text x="${10 + i * bw + bw / 2}" y="${H - 8}" text-anchor="middle">${labels[i]}</text>${v ? `<text x="${10 + i * bw + bw / 2}" y="${Y(v) - 3}" text-anchor="middle" style="font-weight:800;fill:#0E0F10">${v}</text>` : ""}`).join("")}</svg>`;
+}
+let grafMed = "peso", grafEj = null;
 function progreso() {
   const ses = S.sesiones || [], med = S.medidas || [], u = med[med.length - 1] || {}, p0 = med[0] || {};
   const dif = (a, b) => (a && b) ? (a - b > 0 ? "+" : "") + (a - b).toFixed(1) : "–";
-  const {mes} = momento();
+  const {mes} = momento(), meta = +S.perfil.dias || 3;
+  // sesiones por semana (últimas 8 semanas del plan)
+  const ini = new Date(S.inicio + "T00:00:00"), hoyD = new Date(), semAct = Math.floor((hoyD - ini) / 6048e5);
+  const vals = [], labels = [];
+  for (let w = Math.max(0, semAct - 7); w <= semAct; w++) { vals.push(ses.filter(x => Math.floor((new Date(x.fecha + "T12:00:00") - ini) / 6048e5) === w).length); labels.push("S" + (w + 1)); }
+  // ejercicios con kilos cargados
+  const ejs = {};
+  ses.forEach(x => Object.entries(x.cargas || {}).forEach(([id, arr]) => { const m = Math.max(...arr.filter(Boolean)); if (m > 0) (ejs[id] ||= []).push({f: x.fecha, v: m}); }));
+  const ids = Object.keys(ejs); if (!ids.includes(grafEj)) grafEj = ids[0] || null;
+  const ptsMed = med.filter(m => m[grafMed]).map(m => ({f: m.fecha, v: +m[grafMed]}));
   $("#app").innerHTML = `<h1>Mi <span>progreso</span></h1>
   <div class="kpis" style="margin-top:12px">
     <div class="kpi"><b>${ses.length}</b><span>Sesiones</span></div><div class="kpi"><b>${mes}/12</b><span>Mes del plan</span></div>
     <div class="kpi"><b>${u.peso || "–"}</b><span>Peso (${dif(u.peso, p0.peso)} kg)</span></div><div class="kpi"><b>${u.cintura || "–"}</b><span>Cintura (${dif(u.cintura, p0.cintura)} cm)</span></div>
   </div>
+  <div class="card"><h2>Tu <span>cuerpo</span></h2>
+    <div class="tabs"><button data-g="peso" class="${grafMed === "peso" ? "on" : ""}">Peso</button><button data-g="cintura" class="${grafMed === "cintura" ? "on" : ""}">Cintura</button></div>
+    ${linea(ptsMed, grafMed === "peso" ? "kg" : "cm")}</div>
+  <div class="card"><h2>Tu <span>constancia</span></h2><p class="muted">Sesiones por semana. La línea punteada es tu meta.</p>${barras(vals, labels, meta)}</div>
+  <div class="card"><h2>Tu <span>fuerza</span></h2>
+    ${ids.length ? `<label>Ejercicio</label><select id="selej">${ids.map(i => `<option value="${i}" ${i === grafEj ? "selected" : ""}>${esc((D.ej[i] || {}).n || i)}</option>`).join("")}</select>
+      <p class="muted" style="margin:8px 0 2px">Kilos máximos de cada sesión.</p>${linea(ejs[grafEj], "kg")}` : `<p class="muted">Cuando anotes los kilos en tus sesiones, acá vas a ver cómo sube tu fuerza en cada ejercicio.</p>`}</div>
   <div class="card"><h2>Cargar <span>medidas</span></h2><p class="muted">Una vez por semana, en ayunas.</p>
     <div class="row"><div><label>Peso (kg)</label><input id="mp" inputmode="decimal"></div><div><label>Cintura (cm)</label><input id="mc" inputmode="decimal"></div></div>
-    <button class="btn sec" id="gm">Guardar medidas</button></div>
-  <div class="card"><h2>Mis <span>entrenamientos</span></h2>
-    <ul class="list">${ses.slice().reverse().slice(0, 30).map(x => `<li><span>${x.fecha}</span><span>Rutina ${x.rutina} · Mes ${x.mes} · Sem ${x.semana}</span></li>`).join("") || "<li>Todavía no terminaste ninguna sesión.</li>"}</ul></div>`;
+    <button class="btn sec" id="gm">Guardar medidas</button></div>`;
+  document.querySelectorAll("[data-g]").forEach(b => b.onclick = () => { grafMed = b.dataset.g; progreso(); });
+  if ($("#selej")) $("#selej").onchange = e => { grafEj = e.target.value; progreso(); };
   $("#gm").onclick = () => {
     const p = +$("#mp").value.replace(",", "."), c = +$("#mc").value.replace(",", ".");
     if (!p && !c) return toast("Cargá peso o cintura");
     S.medidas.push({fecha: hoyISO(), peso: p || u.peso, cintura: c || u.cintura}); save(); progreso(); toast("Medidas guardadas");
   };
+}
+
+let calOff = 0;
+function calendario() {
+  const ini = new Date(S.inicio + "T00:00:00"), hoyD = new Date(); hoyD.setHours(0, 0, 0, 0);
+  const base = new Date(hoyD.getFullYear(), hoyD.getMonth() + calOff, 1), y = base.getFullYear(), m = base.getMonth();
+  const dias = new Date(y, m + 1, 0).getDate(), lead = (base.getDay() + 6) % 7;
+  const ses = {}; (S.sesiones || []).forEach(x => (ses[x.fecha] ||= []).push(x.rutina));
+  const iso = d => `${y}-${String(m + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+  let celdas = ["L", "M", "M", "J", "V", "S", "D"].map(x => `<div class="dn">${x}</div>`).join("") + "<div></div>".repeat(lead), hechas = 0;
+  for (let d = 1; d <= dias; d++) {
+    const f = new Date(y, m, d), n = Math.floor((f - ini) / 864e5), en = n >= 0 && n < 336;
+    const w = en ? Math.floor((n % 28) / 7) + 1 : 0, s = ses[iso(d)];
+    if (s) hechas += s.length;
+    celdas += `<div class="d ${en ? "w" + w : "out"} ${s ? "ok" : ""} ${+f === +hoyD ? "hoy" : ""}">${d}${s ? `<i>${s.join("·")}</i>` : ""}</div>`;
+  }
+  const n0 = Math.floor((new Date(y, m, Math.min(15, dias)) - ini) / 864e5), pm = Math.min(12, Math.max(1, Math.floor(n0 / 28) + 1));
+  const plan = D.planes[S.perfil.objetivo], fase = plan.meses[pm - 1];
+  const meta = Math.round((+S.perfil.dias || 3) * dias / 7);
+  $("#app").innerHTML = `<h1>Mi <span>calendario</span></h1>
+  <div class="card">
+    <div class="cal-h"><button id="ant" aria-label="Mes anterior">‹</button><b>${(t => t[0].toUpperCase() + t.slice(1))(base.toLocaleDateString("es-AR", {month: "long", year: "numeric"}))}</b><button id="sig" aria-label="Mes siguiente">›</button></div>
+    ${n0 >= 0 && n0 < 336 ? `<p class="muted" style="text-align:center">Mes ${pm} de tu plan · ${esc(fase.fase)}</p>` : `<p class="muted" style="text-align:center">Fuera de tu plan de 12 meses</p>`}
+    <div class="cal">${celdas}</div>
+    <div class="ley"><span><i style="background:linear-gradient(135deg,#D62828,#A11D1D);border:0"></i>Entrenado (rutina)</span><span><i></i>Semanas 1-2</span><span><i style="background:#FCE9E9"></i>Semana 3 · la más intensa</span><span><i style="background:#EEF0F2"></i>Semana 4 · descarga</span></div>
+  </div>
+  <div class="card"><b>Este mes: ${hechas} de ${meta} sesiones</b><div class="barra"><i style="width:${Math.min(100, Math.round(hechas / meta * 100))}%"></i></div>
+    <p class="muted" style="margin-top:8px">Tu meta es ${S.perfil.dias} entrenamientos por semana.</p></div>`;
+  $("#ant").onclick = () => { calOff--; calendario(); };
+  $("#sig").onclick = () => { calOff++; calendario(); };
 }
 
 function perfil() {
