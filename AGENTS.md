@@ -21,6 +21,8 @@
 
 ### Registro de aprendizajes
 
+- **2026-12-22 — Clientes de MÉTODO 40 con su programa de Harbiz:** cada cliente tiene un link propio (`metodo40-app/clientes/<clave>/`, `python3 build.py <clave>`), con solo la huella SHA-256 de su contraseña en el repositorio y su programa copiado de Harbiz. El acceso a Harbiz devuelve el programa sin los links de video: se buscan por nombre con list_exercises en la biblioteca de Nacho. Actualización manual: "actualizá <cliente>". **Por qué importa:** un link por cliente evita que un cliente vea el programa de otro (la app no tiene servidor), y las contraseñas nunca se suben en texto.
+
 - **2026-11-19 — Recortar un reel ya editado:** si el video trae subtítulos quemados, estos se adelantan ~0,3 s a la voz y al cortar aparece un instante de la frase siguiente; congelar la franja de subtítulos desde el cambio hasta el corte (o unir tramos contiguos) y revisar cada unión cuadro a cuadro antes de entregar. Nacho exige transiciones en cada corte (zoom alternado + destello). **Por qué importa:** la primera versión corta salió "mal cortada"; ver `execution/reels/tenes-mas-de-40/corto.py`.
 
 - **2026-11-19 — App MÉTODO 40 publicada como Artifact:** el visor de claude.ai no muestra `confirm()`/`alert()` (devuelven false), bloquea iframes de YouTube y agrega él mismo doctype/head/body; `build.py` genera `dist/artifact.html` sin esas etiquetas y las fotos van con `root` = dist y `files` img/*. **Por qué importa:** para actualizarla, regenerar y publicar el mismo `artifact.html` (mantiene el link); confirmaciones siempre dentro de la página.

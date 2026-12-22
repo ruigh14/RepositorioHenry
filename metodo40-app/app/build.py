@@ -1,4 +1,6 @@
-"""App MÉTODO 40 (versión con planificación anual). Arma dist/index.html desde app.html con:
+"""App MÉTODO 40. Con un argumento (p. ej. `python3 build.py nicolas`) arma la app de ese cliente desde
+../clientes/<clave>/programa.json (su programa de Harbiz) → dist-<clave>/artifact.html; contraseña en ../clientes/<clave>/acceso.json.
+Sin argumento: la app general (versión con planificación anual). Arma dist/index.html desde app.html con:
 - la planificación de cada objetivo (../planificacion/*.json, generados por generar.py),
 - los ejercicios con foto, técnica y video (fuentes/ebook/hombres.py: misma fuente que los ebooks),
 - la paleta MÉTODO 40 (tokens --m40-* del design system) y la huella del código de acceso (CODIGO_APP).
@@ -49,3 +51,26 @@ art = re.sub(r"<!doctype html>|</?html[^>]*>|</?head>|</?body>|<meta charset[^>]
 (dist / "artifact.html").write_text(art.strip() + "\n", encoding="utf-8")
 (dist / "_headers").write_text("/*\n  Referrer-Policy: strict-origin-when-cross-origin\n", encoding="utf-8")
 print("dist/index.html ·", len(html) // 1024, "KB ·", len(usados), "ejercicios")
+
+
+def cliente(clave):
+    """App de un cliente: su programa de Harbiz, contraseña propia y su propio almacenamiento en el celular."""
+    cdir = HERE.parent / "clientes" / clave
+    prog = json.loads((cdir / "programa.json").read_text(encoding="utf-8"))
+    acc = json.loads((cdir / "acceso.json").read_text(encoding="utf-8"))
+    app = (HERE / "app.html").read_text(encoding="utf-8")
+    estilo = app[app.index("<style>"):app.index("</style>") + 8]
+    graf = app[app.index("function linea("):app.index("let grafMed")]
+    datos = {"programa": prog, "clave": clave, "nombre": prog["cliente"], "hash": acc["hash"], "wa": "https://wa.me/5491133209619"}
+    h = ((HERE / "cliente.html").read_text(encoding="utf-8").replace("/*ESTILO*/", estilo.replace("/*TOKENS*/", raiz))
+         .replace("/*GRAFICOS*/", graf).replace("/*DATOS*/", json.dumps(datos, ensure_ascii=False))
+         .replace("/*LOGO*/", logo).replace("/*NOMBRE*/", prog["cliente"]))
+    out = HERE / f"dist-{clave}"; out.mkdir(exist_ok=True)
+    (out / "index.html").write_text(h, encoding="utf-8")
+    art = re.sub(r"<!doctype html>|</?html[^>]*>|</?head>|</?body>|<meta charset[^>]*>|<meta name=\"viewport\"[^>]*>", "", h)
+    (out / "artifact.html").write_text(art.strip() + "\n", encoding="utf-8")
+    print(f"dist-{clave}/index.html ·", len(h) // 1024, "KB")
+
+
+if len(sys.argv) > 1:
+    cliente(sys.argv[1])

@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0E0F10">
+<title>MÉTODO 40 · /*NOMBRE*/</title>
+<meta name="claude:search" content="App de entrenamiento personal de MÉTODO 40, en negro y rojo, que se abre con una contraseña. Muestra el programa del cliente cargado por su entrenador, el próximo entrenamiento paso a paso con videos y casillas para anotar los kilos, el programa por semanas, gráficos de progreso y un botón para consultar por dolores.">
+/*ESTILO*/
+<style>
+.prog-w{margin:14px 0 6px;font-weight:900;text-transform:uppercase;letter-spacing:.04em}
+.dia{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--m40-borde)}
+.dia:last-child{border-bottom:0}
+.dia .n{flex:0 0 54px;font-size:12px;font-weight:800;color:var(--m40-gris);text-transform:uppercase;padding-top:2px}
+.dia .c{flex:1;min-width:0}.dia .c b{display:block}
+.ok-tag{display:inline-block;font-size:12px;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--m40-rojo),var(--m40-rojo-oscuro));border-radius:999px;padding:2px 9px;margin-left:6px}
+.sig-tag{display:inline-block;font-size:12px;font-weight:800;color:var(--m40-negro);border:2px solid var(--m40-negro);border-radius:999px;padding:1px 8px;margin-left:6px}
+</style>
+</head>
+<body>
+<div class="top"><div><img src="/*LOGO*/" alt="RENOVA"><br><b>MÉTODO 40</b></div><div class="who" id="who"></div></div>
+<main id="app"></main>
+<nav id="nav" class="hide">
+  <button data-v="hoy">Hoy</button><button data-v="programa">Programa</button><button data-v="progreso">Progreso</button><button data-v="dolores">Dolores</button>
+</nav>
+<div class="toast" id="toast"></div>
+<script>
+const D = /*DATOS*/;
+const P = D.programa, KEY = "m40_cli_" + D.clave;
+const $ = s => document.querySelector(s);
+let S = load(), vista = "hoy";
+function load() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+function toast(t) { const el = $("#toast"); el.textContent = t; el.classList.add("on"); setTimeout(() => el.classList.remove("on"), 1800); }
+function esc(t) { return String(t ?? "").replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c])); }
+async function sha(t) { const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, "0")).join(""); }
+const hoyISO = () => new Date().toISOString().slice(0, 10);
+const ZONAS = [["rodilla", "Rodilla"], ["lumbar", "Zona lumbar"], ["hombro", "Hombro"], ["cadera", "Cadera"], ["cuello", "Cuello"], ["muneca", "Codo o muñeca"]];
+const WA = t => `${D.wa}?text=${encodeURIComponent(t)}`;
+
+/* lista ordenada de entrenamientos del programa */
+const ENTRENOS = []; P.semanas.forEach(w => w.dias.forEach(d => { if (d.entreno) ENTRENOS.push({semana: w.semana, dia: d.dia, ...d.entreno}); }));
+const PAUSA = (() => { for (const w of P.semanas) for (const d of w.dias) if (d.extra) return d.extra; return null; })();
+const CARDIO = (() => { for (const w of P.semanas) for (const d of w.dias) if (d.cardio) return d.cardio; return null; })();
+const hechos = () => (S.sesiones || []).length;
+const esCentral = t => /central/i.test(t);
+const esTiempo = o => /segundo/i.test(o);
+
+function render() {
+  $("#who").textContent = S.perfil ? D.nombre : "";
+  $("#nav").classList.toggle("hide", !S.perfil);
+  document.querySelectorAll("nav button").forEach(b => b.classList.toggle("on", b.dataset.v === vista));
+  document.body.classList.remove("wiz");
+  if (!S.ok) return gate();
+  if (!S.perfil) return inicio();
+  ({hoy, programa, progreso, dolores})[vista]();
+  scrollTo(0, 0);
+}
+
+function gate() {
+  $("#app").innerHTML = `<h1>Hola, <span>${esc(D.nombre)}</span></h1>
+  <div class="card"><p class="muted">Ingresá la contraseña que te pasó Nacho.</p>
+  <label for="pw">Contraseña</label><input id="pw" type="password" autocomplete="current-password">
+  <button class="btn" id="go">Entrar</button><p class="err hide" id="e">Contraseña incorrecta.</p></div>`;
+  const ir = async () => { if (await sha($("#pw").value.trim().toUpperCase()) === D.hash) { S.ok = true; save(); render(); } else $("#e").classList.remove("hide"); };
+  $("#go").onclick = ir; $("#pw").onkeydown = e => { if (e.key === "Enter") ir(); };
+}
+
+function inicio() {
+  const B = S.borrador || {dolores: []};
+  document.body.classList.add("wiz");
+  $("#app").innerHTML = `<div class="paso-k">Antes de empezar</div><h1>Tu <span>programa</span></h1>
+    <div class="card"><b>${esc(P.programa)}</b><p class="muted">${esc(P.descripcion)} · ${P.semanas.length} semanas · ${ENTRENOS.length} entrenamientos</p></div>
+    <div class="card"><h2>Tus <span>medidas</span></h2>
+      <div class="row"><div><label for="peso">Peso (kg)</label><input id="peso" inputmode="decimal" value="${esc(B.peso)}"></div>
+      <div><label for="cintura">Cintura (cm)</label><input id="cintura" inputmode="decimal" value="${esc(B.cintura)}"></div></div></div>
+    <div class="card"><h2>¿Cómo <span>estás?</span></h2>
+      <button class="obj ${B.estado === "bien" ? "on" : ""}" data-e="bien"><b>Estoy bien</b><small>No me duele nada</small></button>
+      <button class="obj ${B.estado === "leve" ? "on" : ""}" data-e="leve"><b>Me duele levemente una zona</b><small>Una molestia, nada grave</small></button>
+      ${B.estado === "leve" ? `<div class="chips" style="margin-top:10px">${ZONAS.map(([v, t]) => `<button class="chip ${B.dolores.includes(v) ? "on" : ""}" data-z="${v}">${t}</button>`).join("")}</div>
+        <p class="muted" style="margin-top:8px">Avisale a Nacho para que adapte los ejercicios.</p>` : ""}
+      <label style="display:flex;gap:10px;align-items:flex-start;text-transform:none;letter-spacing:0;font-size:14px;font-weight:500;color:var(--m40-gris);margin-top:16px">
+      <input type="checkbox" id="apto" style="width:auto;margin-top:3px" ${B.apto ? "checked" : ""}> Entiendo que el plan es una guía: entreno a mi ritmo y bajo mi responsabilidad, y consulto a un profesional si algo me molesta.</label></div>
+    <a class="btn sec" href="${WA("Hola Nacho, soy " + D.nombre + ". Quiero consultar con el médico del equipo antes de empezar el plan.")}" target="_blank" rel="noopener">Quiero consultar con el médico del equipo antes de empezar</a>
+    <p class="err hide" id="e"></p>
+    <div class="navp solo"><button class="btn" id="sig">Empezar mi programa</button></div>`;
+  const keep = () => { B.peso = $("#peso").value; B.cintura = $("#cintura").value; B.apto = $("#apto").checked; S.borrador = B; };
+  document.querySelectorAll("[data-e]").forEach(b => b.onclick = () => { keep(); B.estado = b.dataset.e; if (B.estado === "bien") B.dolores = []; inicio(); });
+  document.querySelectorAll("[data-z]").forEach(b => b.onclick = () => { keep(); const z = b.dataset.z; B.dolores = B.dolores.includes(z) ? B.dolores.filter(x => x !== z) : [...B.dolores, z]; inicio(); });
+  $("#sig").onclick = () => {
+    keep();
+    const f = !B.estado ? "si estás bien o te duele algo" : (B.estado === "leve" && !B.dolores.length) ? "dónde te duele" : !B.apto ? "tildar que entendés cómo funciona el plan" : "";
+    if (f) { $("#e").textContent = "Falta completar " + f + "."; $("#e").classList.remove("hide"); return; }
+    S.perfil = {dolores: B.dolores, estado: B.estado}; delete S.borrador; S.inicio = hoyISO(); S.sesiones = [];
+    S.medidas = (+B.peso || +B.cintura) ? [{fecha: hoyISO(), peso: +B.peso || null, cintura: +B.cintura || null}] : [];
+    save(); vista = "hoy"; render(); toast("¡Listo, a entrenar!");
+  };
+}
+
+function exCard(it, central) {
+  const url = P.videos[it.n];
+  return `<div class="ex" style="grid-template-columns:1fr"><div>
+    <b>${esc(it.n)}</b><span class="dosis">${esc(it.s)} × ${esc(it.o)}${it.p ? ` · pausa ${esc(it.p)} s` : ""}</span><br>
+    ${it.nota ? `<span class="mus">${esc(it.nota)}</span><br>` : ""}
+    ${url ? `<a class="v" href="${esc(url)}" target="_blank" rel="noopener">▶ Ver video</a>` : ""}</div>
+    ${central && !esTiempo(it.o) ? `<div class="kg">${Array.from({length: +it.s || 3}, (_, i) => `<input aria-label="kg serie ${i + 1}" placeholder="kg ${i + 1}" inputmode="decimal" data-ex="${esc(it.n)}" data-s="${i}" value="${esc(((S.tmp || {})[it.n] || [])[i] ?? "")}">`).join("")}</div>` : ""}
+  </div>`;
+}
+
+function hoy() {
+  const n = hechos();
+  if (n >= ENTRENOS.length) {
+    $("#app").innerHTML = `<h1>¡Terminaste <span>tu programa!</span></h1><div class="card">Completaste los ${ENTRENOS.length} entrenamientos de ${esc(P.programa)}. Avisale a Nacho para que te cargue el próximo.</div>
+      <a class="btn" href="${WA("Hola Nacho, soy " + D.nombre + ". Terminé " + P.programa + ", ¿me cargás el próximo?")}" target="_blank" rel="noopener">Avisarle a Nacho</a>`;
+    return;
+  }
+  const e = ENTRENOS[n], k = S.parte ?? -1, partes = e.bloques;
+  document.body.classList.add("wiz");
+  if (k < 0) {
+    const md = (S.medidas || []).slice(-1)[0], dias = md ? Math.floor((Date.now() - new Date(md.fecha + "T00:00:00")) / 864e5) : 99;
+    $("#app").innerHTML = `
+    <div class="hero"><div class="k">${esc(P.programa)} · Semana ${e.semana} de ${P.semanas.length}</div>
+      <div class="big">${esc(e.nombre)}</div><div>Entrenamiento ${n + 1} de ${ENTRENOS.length}</div></div>
+    ${(S.perfil.dolores || []).length ? `<div class="alert"><b>Tenés una molestia marcada.</b> Si el dolor pasa de 3 sobre 10 o empeora al día siguiente, frená y consultá.
+      <a class="btn" href="${WA("Hola, soy " + D.nombre + ". Quiero consultar con el equipo médico de RENOVA por un dolor.")}" target="_blank" rel="noopener">Consultar con el equipo médico de RENOVA</a></div>` : ""}
+    ${dias >= 7 ? `<div class="alert" style="border-color:var(--m40-negro)"><b style="color:var(--m40-negro)">Toca medir:</b> cargá tu peso y tu cintura en Progreso.</div>` : ""}
+    ${CARDIO ? `<div class="card"><b>Días sin entrenamiento:</b> ${esc(CARDIO)}${PAUSA ? ` Sumá la pausa activa (la ves en Programa).` : ""}</div>` : ""}
+    <div class="card"><b>Hoy hacés:</b><ul class="list">${partes.map(b => `<li><span>${esc(b.t)}</span><span class="muted">${b.items.length} ejercicios</span></li>`).join("")}</ul></div>
+    <div class="navp"><button class="btn" id="sig">Empezar</button></div>`;
+  } else {
+    const b = partes[k], central = esCentral(b.t);
+    $("#app").innerHTML = `<div class="pasos">${partes.map((_, i) => `<i class="${i <= k ? "on" : ""}"></i>`).join("")}</div>
+      <div class="paso-k">${esc(e.nombre)} · Parte ${k + 1} de ${partes.length}</div>
+      <div class="sec-h" style="margin-top:6px"><h2>${esc(b.t)}</h2></div>
+      ${central ? `<div class="card">Hacé los ejercicios <b>uno tras otro</b> y repetí la vuelta las series indicadas, con la pausa de cada ejercicio.</div>` : ""}
+      ${b.items.map(it => exCard(it, central)).join("")}
+      <div class="navp"><button class="btn ghost" id="ant">Atrás</button><button class="btn" id="sig">${k === partes.length - 1 ? "Terminar sesión" : "Siguiente"}</button></div>`;
+  }
+  document.querySelectorAll("[data-ex]").forEach(i => i.oninput = () => { ((S.tmp ||= {})[i.dataset.ex] ||= [])[+i.dataset.s] = i.value; save(); });
+  if ($("#ant")) $("#ant").onclick = () => { S.parte = k - 1; save(); hoy(); };
+  $("#sig").onclick = () => {
+    if (k < partes.length - 1) { S.parte = k + 1; save(); hoy(); scrollTo(0, 0); return; }
+    const cargas = {};
+    for (const [id, arr] of Object.entries(S.tmp || {})) cargas[id] = arr.map(v => v ? +String(v).replace(",", ".") : null);
+    S.sesiones.push({fecha: hoyISO(), nombre: e.nombre, semana: e.semana, cargas}); S.parte = -1; S.tmp = {}; save();
+    toast(`¡Entrenamiento ${S.sesiones.length} guardado!`); hoy(); scrollTo(0, 0);
+  };
+}
+
+function programa() {
+  const n = hechos(); let idx = 0;
+  $("#app").innerHTML = `<h1>Tu <span>programa</span></h1><p class="muted" style="margin-top:6px">${esc(P.programa)} · ${esc(P.descripcion)}</p>
+  ${P.semanas.map(w => `<div class="prog-w">Semana ${w.semana}</div><div class="card">${w.dias.map(d => {
+    let tag = "";
+    if (d.entreno) { tag = idx < n ? `<span class="ok-tag">✓ Hecho</span>` : idx === n ? `<span class="sig-tag">Próximo</span>` : ""; idx++; }
+    return `<div class="dia"><div class="n">Día ${((d.dia - 1) % 7) + 1}</div><div class="c">
+      ${d.entreno ? `<b>${esc(d.entreno.nombre)}${tag}</b><span class="muted">${d.entreno.bloques.map(b => esc(b.t)).join(" · ")}</span>` : ""}
+      ${d.cardio ? `<b>Cardio</b><span class="muted">${esc(d.cardio)}</span>` : ""}
+      ${d.extra ? `<details style="margin-top:6px"><summary><b>${esc(d.extra.nombre)}</b></summary>${d.extra.bloques.map(b => b.items.map(it => exCard(it, false)).join("")).join("")}</details>` : ""}
+      ${d.metricas ? `<span class="muted">· Métricas personales</span> ` : ""}${d.foto ? `<span class="muted">· Foto de progreso</span>` : ""}
+    </div></div>`; }).join("")}</div>`).join("")}`;
+}
+
+/*GRAFICOS*/
+let grafMed = "peso", grafEj = null;
+function progreso() {
+  const ses = S.sesiones || [], med = S.medidas || [], u = med[med.length - 1] || {}, p0 = med[0] || {};
+  const dif = (a, b) => (a && b) ? (a - b > 0 ? "+" : "") + (a - b).toFixed(1) : "–";
+  const ejs = {};
+  ses.forEach(x => Object.entries(x.cargas || {}).forEach(([id, arr]) => { const m = Math.max(...arr.filter(Boolean)); if (m > 0) (ejs[id] ||= []).push({f: x.fecha, v: m}); }));
+  const ids = Object.keys(ejs); if (!ids.includes(grafEj)) grafEj = ids[0] || null;
+  const ptsMed = med.filter(m => m[grafMed]).map(m => ({f: m.fecha, v: +m[grafMed]}));
+  $("#app").innerHTML = `<h1>Mi <span>progreso</span></h1>
+  <div class="kpis" style="margin-top:12px">
+    <div class="kpi"><b>${ses.length}/${ENTRENOS.length}</b><span>Entrenamientos</span></div><div class="kpi"><b>${Math.min(P.semanas.length, ENTRENOS[Math.min(ses.length, ENTRENOS.length - 1)].semana)}/${P.semanas.length}</b><span>Semana</span></div>
+    <div class="kpi"><b>${u.peso || "–"}</b><span>Peso (${dif(u.peso, p0.peso)} kg)</span></div><div class="kpi"><b>${u.cintura || "–"}</b><span>Cintura (${dif(u.cintura, p0.cintura)} cm)</span></div>
+  </div>
+  <div class="card"><h2>Tu <span>cuerpo</span></h2>
+    <div class="tabs"><button data-g="peso" class="${grafMed === "peso" ? "on" : ""}">Peso</button><button data-g="cintura" class="${grafMed === "cintura" ? "on" : ""}">Cintura</button></div>
+    ${linea(ptsMed, grafMed === "peso" ? "kg" : "cm")}</div>
+  <div class="card"><h2>Tu <span>fuerza</span></h2>
+    ${ids.length ? `<label for="selej">Ejercicio</label><select id="selej">${ids.map(i => `<option value="${esc(i)}" ${i === grafEj ? "selected" : ""}>${esc(i)}</option>`).join("")}</select>
+      <p class="muted" style="margin:8px 0 2px">Kilos máximos de cada sesión.</p>${linea(ejs[grafEj], "kg")}` : `<p class="muted">Cuando anotes los kilos en tus entrenamientos, acá vas a ver cómo sube tu fuerza.</p>`}</div>
+  <div class="card"><h2>Cargar <span>medidas</span></h2><p class="muted">Una vez por semana, en ayunas.</p>
+    <div class="row"><div><label for="mp">Peso (kg)</label><input id="mp" inputmode="decimal"></div><div><label for="mc">Cintura (cm)</label><input id="mc" inputmode="decimal"></div></div>
+    <button class="btn sec" id="gm">Guardar medidas</button></div>
+  <div class="card"><h2>Mis <span>entrenamientos</span></h2>
+    <ul class="list">${ses.slice().reverse().map(x => `<li><span>${x.fecha}</span><span>${esc(x.nombre)} · Sem ${x.semana}</span></li>`).join("") || "<li>Todavía no terminaste ningún entrenamiento.</li>"}</ul></div>`;
+  document.querySelectorAll("[data-g]").forEach(b => b.onclick = () => { grafMed = b.dataset.g; progreso(); });
+  if ($("#selej")) $("#selej").onchange = e => { grafEj = e.target.value; progreso(); };
+  $("#gm").onclick = () => {
+    const p = +$("#mp").value.replace(",", "."), c = +$("#mc").value.replace(",", ".");
+    if (!p && !c) return toast("Cargá peso o cintura");
+    S.medidas.push({fecha: hoyISO(), peso: p || u.peso, cintura: c || u.cintura}); save(); progreso(); toast("Medidas guardadas");
+  };
+}
+
+function dolores() {
+  const sel = S.perfil.dolores || [];
+  $("#app").innerHTML = `<h1>Mis <span>dolores</span></h1>
+  <p class="muted" style="margin-top:6px">Marcá dónde te duele y avisale a Nacho: él ajusta los ejercicios de tu programa.</p>
+  <div class="card"><div class="chips">${ZONAS.map(([v, t]) => `<button class="chip ${sel.includes(v) ? "on" : ""}" data-z="${v}">${t}</button>`).join("")}</div></div>
+  <div class="card"><b>Cuándo frenar y consultar</b>
+    <ul style="margin:8px 0 0 18px;font-size:15px"><li>El dolor pasa de 3 sobre 10 durante el ejercicio.</li><li>Empeora al día siguiente.</li><li>Es una lesión de menos de 3 meses o el dolor baja por la pierna o el brazo.</li></ul>
+    <a class="btn" href="${WA("Hola, soy " + D.nombre + ". Quiero consultar con el equipo médico de RENOVA.")}" target="_blank" rel="noopener">Consultar con el equipo médico de RENOVA</a></div>`;
+  document.querySelectorAll("[data-z]").forEach(b => b.onclick = () => { const z = b.dataset.z; S.perfil.dolores = sel.includes(z) ? sel.filter(x => x !== z) : [...sel, z]; save(); dolores(); });
+}
+
+document.querySelectorAll("nav button").forEach(b => b.onclick = () => { vista = b.dataset.v; render(); });
+render();
+</script>
+</body>
+</html>
