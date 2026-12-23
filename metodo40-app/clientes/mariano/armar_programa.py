@@ -16,7 +16,7 @@ def dia1(semana):
     return {"nombre": "Día 1 - Gimnasio", "bloques": [CALOR(),
         B("Parte central 1", ("Prensa", "3", r2(8), "40"), ("Press militar en máquina", "3", r(8), "40"), ("Crunch abdominal", "3", r2(10), "40")),
         B("Parte central 2", ("Posteriores en máquina", "3", r2(10), "40"), ("Remo en máquina", "3", r(8), "40"), ("Tríceps en polea", "3", r2(10), "40")),
-        B("Parte central 3", ("Press pecho en máquina", "3", r(8), "40"), ("Face pull", "3", r2(10), "40")), ELONG()]}
+        B("Parte central 3", ("Press pecho en máquina", "3", r(8), "40"), ("Subidas al cajón", "3", "6 repeticiones por lado", "40")), ELONG()]}
 
 def dia2(semana):
     mas = 2 if semana in (2, 3) else 0
@@ -24,7 +24,7 @@ def dia2(semana):
     s = f"{15 + (5 if mas else 0)} segundos"
     return {"nombre": "Día 2 - Gimnasio", "bloques": [CALOR(),
         B("Parte central 1", ("Sentadilla en copa", "3", r(8), "40"), ("Jalón al pecho", "3", r(8), "40"), ("Plancha alta", "3", s, "40")),
-        B("Parte central 2", ("Peso muerto con mancuernas", "3", r(8), "40"), ("Apertura a 45° con mancuernas", "3", r2(10), "40"), ("Curl de bíceps con mancuernas", "3", r2(10), "40")),
+        B("Parte central 2", ("Peso muerto con mancuernas", "3", r(8), "40"), ("Press pecho en máquina", "3", r(8), "40"), ("Curl de bíceps con mancuernas", "3", r2(10), "40")),
         B("Parte central 3", ("Curl isquiotibial sentado", "3", r2(10), "40"), ("Vuelo lateral en polea", "3", r2(10), "40")), ELONG()]}
 
 CAMINAR = "Caminata intensa de entre 20 a 30 minutos."
@@ -38,9 +38,9 @@ VIDEOS = {
  "Circunducción de hombro": "https://youtu.be/2LWFYoBjS5I", "Movilidad escapular": "https://youtu.be/kctm9ouv5GU", "Rotaciones de tronco": "https://youtu.be/8ZhHlY4Aq_Y",
  "Movilidad de cadera": "https://youtu.be/5zdTIdhtZjU", "Prensa": "https://youtu.be/ddfmGBWmB88", "Press militar en máquina": "https://youtu.be/epNNDB486H4",
  "Crunch abdominal": "https://youtu.be/dCXP5MiZQNc", "Posteriores en máquina": "https://www.youtube.com/shorts/lIFgDnqn0nM", "Remo en máquina": "https://youtu.be/tgio-MKb4P8",
- "Tríceps en polea": "https://www.youtube.com/watch?v=KQL18Jw9-r4", "Press pecho en máquina": "https://youtu.be/NwxHu5BSiKQ", "Face pull": "https://youtu.be/R1FeK4isaHE",
+ "Tríceps en polea": "https://www.youtube.com/watch?v=KQL18Jw9-r4", "Press pecho en máquina": "https://youtu.be/NwxHu5BSiKQ", "Subidas al cajón": "https://youtu.be/CMlvRdB7dIk",
  "Sentadilla en copa": "https://youtu.be/4vdE4BQJdIM", "Jalón al pecho": "https://youtu.be/JnydM6cjiSc", "Plancha alta": "https://youtu.be/OsO8HdLap-o",
- "Peso muerto con mancuernas": "https://youtu.be/W5FS9E0Lib4", "Apertura a 45° con mancuernas": "https://youtu.be/TOIr5rfpMII",
+ "Peso muerto con mancuernas": "https://youtu.be/W5FS9E0Lib4",
  "Curl de bíceps con mancuernas": "https://youtu.be/ToxLEnNgKXA", "Curl isquiotibial sentado": "https://youtu.be/8I7lYLxvAf0", "Vuelo lateral en polea": "https://youtu.be/wv1UPx6dhjE",
  "Estiramiento cuádriceps": "https://youtu.be/U7PnWGfijZk", "Estiramiento gemelos": "https://youtu.be/bEzz535i95Q", "Estiramiento pectoral": "https://youtu.be/5reQDGL1cA4",
  "Estiramiento tríceps": "https://youtu.be/w9VqoLEVe8Y",
