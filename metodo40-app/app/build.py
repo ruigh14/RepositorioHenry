@@ -70,6 +70,18 @@ def cliente(clave):
     art = re.sub(r"<!doctype html>|</?html[^>]*>|</?head>|</?body>|<meta charset[^>]*>|<meta name=\"viewport\"[^>]*>", "", h)
     (out / "artifact.html").write_text(art.strip() + "\n", encoding="utf-8")
     print(f"dist-{clave}/index.html ·", len(h) // 1024, "KB")
+    sitio(clave, h)
+
+
+def sitio(clave, h):
+    """Carpeta para subir a Netlify (app.metodorenova.fit): /<clave>/ por cliente y una portada sin lista de clientes."""
+    s = HERE.parent / "sitio"; (s / clave).mkdir(parents=True, exist_ok=True)
+    (s / clave / "index.html").write_text(h, encoding="utf-8")
+    (s / "index.html").write_text(f"""<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MÉTODO 40 · RENOVA</title><meta name="robots" content="noindex"><style>body{{margin:0;min-height:100vh;display:grid;place-items:center;background:#0E0F10;color:#fff;font:17px/1.5 system-ui,sans-serif;text-align:center;padding:24px}}
+img{{width:180px}}b{{display:block;font-size:22px;letter-spacing:.08em;margin:10px 0}}p{{color:#bbb;max-width:320px}}</style></head>
+<body><div><img src="{logo}" alt="RENOVA"><b>MÉTODO 40</b><p>Entrá con el link personal que te pasó Nacho.</p></div></body></html>""", encoding="utf-8")
+    (s / "robots.txt").write_text("User-agent: *\nDisallow: /\n", encoding="utf-8")
 
 
 if len(sys.argv) > 1:
