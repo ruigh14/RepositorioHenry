@@ -1,0 +1,946 @@
+{
+ "cliente": "Mariano",
+ "programa": "PLAN fuerza",
+ "descripcion": "3 semanas de gimnasio",
+ "inicio": "2026-12-28",
+ "semanas": [
+  {
+   "semana": 1,
+   "rir": 4,
+   "dias": [
+    {
+     "dia": 1,
+     "entreno": {
+      "nombre": "Día 1 - Gimnasio",
+      "bloques": [
+       {
+        "t": "Entrada en calor aeróbica 5 a 10 minutos",
+        "items": [
+         {
+          "n": "Circunducción de hombro",
+          "s": "2",
+          "o": "3 repeticiones adelante y atrás por brazo",
+          "p": "10",
+          "nota": ""
+         },
+         {
+          "n": "Movilidad escapular",
+          "s": "2",
+          "o": "8 repeticiones",
+          "p": "10",
+          "nota": ""
+         },
+         {
+          "n": "Rotaciones de tronco",
+          "s": "2",
+          "o": "4 repeticiones por lado",
+          "p": "10",
+          "nota": ""
+         },
+         {
+          "n": "Movilidad de cadera",
+          "s": "2",
+          "o": "4 repeticiones por lado",
+          "p": "10",
+          "nota": "Hacer el movimiento amplio y controlado"
+         }
+        ]
+       },
+       {
+        "t": "Parte central 1",
+        "items": [
+         {
+          "n": "Prensa",
+          "s": "3",
+          "o": "8 repeticiones",
+          "p": "40",
+          "nota": ""
+         },
+         {
+          "n": "Press militar en máquina",
+          "s": "3",
+          "o": "8 repeticiones",
+          "p": "40",
+          "nota": ""
+         },
+         {
+          "n": "Crunch abdominal",
+          "s": "3",
+          "o": "10 repeticiones",
+          "p": "40",
+          "nota": ""
+         }
+        ]
+       },
+       {
+        "t": "Parte central 2",
+        "items": [
+         {
+          "n": "Posteriores en máquina",
+          "s": "3",
+          "o": "10 repeticiones",
+          "p": "40",
+          "nota": ""
+         },
+         {
+          "n": "Remo en máquina",
+          "s": "3",
+          "o": "8 repeticiones",
+          "p": "40",
+          "nota": ""
+         },
+         {
+          "n": "Tríceps en polea",
+          "s": "3",
+          "o": "10 repeticiones",
+          "p": "40",
+          "nota": ""
+         }
+        ]
+       },
+       {
+        "t": "Parte central 3",
+        "items": [
+         {
+          "n": "Press pecho en máquina",
+          "s": "3",
+          "o": "8 repeticiones",
+          "p": "40",
+          "nota": ""
+         },
+         {
+          "n": "Face pull",
+          "s": "3",
+          "o": "10 repeticiones",
+          "p": "40",
+          "nota": ""
+         }
+        ]
+       },
+       {
+        "t": "Elongación final (parado)",
+        "items": [
+         {
+          "n": "Estiramiento cuádriceps",
+          "s": "1",
+          "o": "15 segundos por pierna",
+          "p": "10",
+          "nota": ""
+         },
+         {
+          "n": "Estiramiento gemelos",
+          "s": "1",
+          "o": "15 segundos por pierna",
+          "p": "10",
+          "nota": ""
+         },
+         {
+          "n": "Estiramiento pectoral",
+          "s": "1",
+          "o": "15 segundos por brazo",
+          "p": "10",
+          "nota": ""
+         },
+         {
+          "n": "Estiramiento tríceps",
+          "s": "1",
+          "o": "15 segundos por brazo",
+          "p": "10",
+          "nota": ""
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "dia": 3,
+     "cardio": "Caminata intensa de entre 20 a 30 minutos."
+    },
+    {
+     "dia": 4,
+     "entreno": {
+      "nombre": "Día 2 - Gimnasio",
+      "bloques": [
+       {
+        "t": "Entrada en calor aeróbica 5 a 10 minutos",
+        "items": [
+         {
+          "n": "Circunducción de hombro",
+          "s": "2",
+          "o": "3 repeticiones adelante y atrás por brazo",
+          "p": "10",
+          "nota": ""
+         },
+         {
+          "n": "Movilidad escapular",
+          "s": "2",
+          "o": "8 repeticiones",
+          "p": "10",
+          "nota": ""
+         },
+         {
+          "n": "Rotaciones de tronco",
+          "s": "2",
+          "o": "4 repeticiones por lado",
+          "p": "10",
+          "nota": ""
+         },
+         {
+          "n": "Movilidad de cadera",
+          "s": "2",
+          "o": "4 repeticiones por lado",
+          "p": "10",
+          "nota": "Hacer el movimiento amplio y controlado"
+         }
+        ]
+       },
+       {
+        "t": "Parte central 1",
+        "items": [
+         {
+          "n": "Sentadilla en copa",
+          "s": "3",
+          "o": "8 repeticiones",
+          "p": "40",
+          "nota": ""
+         },
+         {
+          "n": "Jalón al pecho",
+          "s": "3",
+          "o": "8 repeticiones",
+          "p": "40",
+          "nota": ""
+         },
+         {
+          "n": "Plancha alta",
+          "s": "3",
+          "o": "15 segundos",
+          "p": "40",
+          "nota": ""
+         }
+        ]
+       },
+       {
+        "t": "Parte central 2",
+        "items": [
+         {
+          "n": "Peso muerto con mancuernas",
+          "s": "3",
+          "o": "8 repeticiones",
+          "p": "40",
+          "nota": ""
+         },
+         {
+          "n": "Apertura a 45° con mancuernas",
+          "s": "3",
+          "o": "10 repeticiones",
+          "p": "40",
+          "nota": ""
+         },
+         {
+          "n": "Curl de bíceps con mancuernas",
+          "s": "3",
+          "o": "10 repeticiones",
+          "p": "40",
+          "nota": ""
+         }
+        ]
+       },
+       {
+        "t": "Parte central 3",
+        "items": [
+         {
+          "n": "Curl isquiotibial sentado",
+          "s": "3",
+          "o": "10 repeticiones",
+          "p": "40",
+          "nota": ""
+         },
+         {
+          "n": "Vuelo lateral en polea",
+          "s": "3",
+          "o": "10 repeticiones",
+          "p": "40",
+          "nota": ""
+         }
+        ]
+       },
+       {
+        "t": "Elongación final (parado)",
+        "items": [
+         {
+          "n": "Estiramiento cuádriceps",
+          "s": "1",
+          "o": "15 segundos por pierna",
+          "p": "10",
+          "nota": ""
+         },
+         {
+          "n": "Estiramiento gemelos",
+          "s": "1",
+          "o": "15 segundos por pierna",
+          "p": "10",
+          "nota": ""
+         },
+         {
+          "n": "Estiramiento pectoral",
+          "s": "1",
+          "o": "15 segundos por brazo",
+          "p": "10",
+          "nota": ""
+         },
+         {
+          "n": "Estiramiento tríceps",
+          "s": "1",
+          "o": "15 segundos por brazo",
+          "p": "10",
+          "nota": ""
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "dia": 6,
+     "cardio": "Caminata intensa de entre 20 a 30 minutos."
+    }
+   ]
+  },
+  {
+   "semana": 2,
+   "rir": 3,
+   "dias": [
+    {
+     "dia": 8,
+     "entreno": {
+      "nombre": "Día 1 - Gimnasio",
+      "bloques": [
+       {
+        "t": "Entrada en calor aeróbica 5 a 10 minutos",
+        "items": [
+         {
+          "n": "Circunducción de hombro",
+          "s": "2",
+          "o": "3 repeticiones adelante y atrás por brazo",
+          "p": "10",
+          "nota": ""
+         },
+         {
+          "n": "Movilidad escapular",
+          "s": "2",
+          "o": "8 repeticiones",
+          "p": "10",
+          "nota": ""
+         },
+         {
+          "n": "Rotaciones de tronco",
+          "s": "2",
+          "o": "4 repeticiones por lado",
+          "p": "10",
+          "nota": ""
+         },
+         {
+          "n": "Movilidad de cadera",
+          "s": "2",
+          "o": "4 repeticiones por lado",
+          "p": "10",
+          "nota": "Hacer el movimiento amplio y controlado"
+         }
+        ]
+       },
+       {
+        "t": "Parte central 1",
+        "items": [
+         {
+          "n": "Prensa",
+          "s": "3",
+          "o": "10 repeticiones",
+          "p": "40",
+          "nota": ""
+         },
+         {
+          "n": "Press militar en máquina",
+          "s": "3",
+          "o": "8 repeticiones",
+          "p": "40",
+          "nota": ""
+         },
+         {
+          "n": "Crunch abdominal",
+          "s": "3",
+          "o": "12 repeticiones",
+          "p": "40",
+          "nota": ""
+         }
+        ]
+       },
+       {
+        "t": "Parte central 2",
+        "items": [
+         {
+          "n": "Posteriores en máquina",
+          "s": "3",
+          "o": "12 repeticiones",
+          "p": "40",
+          "nota": ""
+         },
+         {
+          "n": "Remo en máquina",
+          "s": "3",
+          "o": "8 repeticiones",
+          "p": "40",
+          "nota": ""
+         },
+         {
+          "n": "Tríceps en polea",
+          "s": "3",
+          "o": "12 repeticiones",
+          "p": "40",
+          "nota": ""
+         }
+        ]
+       },
+       {
+        "t": "Parte central 3",
+        "items": [
+         {
+          "n": "Press pecho en máquina",
+          "s": "3",
+          "o": "8 repeticiones",
+          "p": "40",
+          "nota": ""
+         },
+         {
+          "n": "Face pull",
+          "s": "3",
+          "o": "12 repeticiones",
+          "p": "40",
+          "nota": ""
+         }
+        ]
+       },
+       {
+        "t": "Elongación final (parado)",
+        "items": [
+         {
+          "n": "Estiramiento cuádriceps",
+          "s": "1",
+          "o": "15 segundos por pierna",
+          "p": "10",
+          "nota": ""
+         },
+         {
+          "n": "Estiramiento gemelos",
+          "s": "1",
+          "o": "15 segundos por pierna",
+          "p": "10",
+          "nota": ""
+         },
+         {
+          "n": "Estiramiento pectoral",
+          "s": "1",
+          "o": "15 segundos por brazo",
+          "p": "10",
+          "nota": ""
+         },
+         {
+          "n": "Estiramiento tríceps",
+          "s": "1",
+          "o": "15 segundos por brazo",
+          "p": "10",
+          "nota": ""
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "dia": 10,
+     "cardio": "Caminata intensa de entre 20 a 30 minutos."
+    },
+    {
+     "dia": 11,
+     "entreno": {
+      "nombre": "Día 2 - Gimnasio",
+      "bloques": [
+       {
+        "t": "Entrada en calor aeróbica 5 a 10 minutos",
+        "items": [
+         {
+          "n": "Circunducción de hombro",
+          "s": "2",
+          "o": "3 repeticiones adelante y atrás por brazo",
+          "p": "10",
+          "nota": ""
+         },
+         {
+          "n": "Movilidad escapular",
+          "s": "2",
+          "o": "8 repeticiones",
+          "p": "10",
+          "nota": ""
+         },
+         {
+          "n": "Rotaciones de tronco",
+          "s": "2",
+          "o": "4 repeticiones por lado",
+          "p": "10",
+          "nota": ""
+         },
+         {
+          "n": "Movilidad de cadera",
+          "s": "2",
+          "o": "4 repeticiones por lado",
+          "p": "10",
+          "nota": "Hacer el movimiento amplio y controlado"
+         }
+        ]
+       },
+       {
+        "t": "Parte central 1",
+        "items": [
+         {
+          "n": "Sentadilla en copa",
+          "s": "3",
+          "o": "8 repeticiones",
+          "p": "40",
+          "nota": ""
+         },
+         {
+          "n": "Jalón al pecho",
+          "s": "3",
+          "o": "8 repeticiones",
+          "p": "40",
+          "nota": ""
+         },
+         {
+          "n": "Plancha alta",
+          "s": "3",
+          "o": "20 segundos",
+          "p": "40",
+          "nota": ""
+         }
+        ]
+       },
+       {
+        "t": "Parte central 2",
+        "items": [
+         {
+          "n": "Peso muerto con mancuernas",
+          "s": "3",
+          "o": "8 repeticiones",
+          "p": "40",
+          "nota": ""
+         },
+         {
+          "n": "Apertura a 45° con mancuernas",
+          "s": "3",
+          "o": "12 repeticiones",
+          "p": "40",
+          "nota": ""
+         },
+         {
+          "n": "Curl de bíceps con mancuernas",
+          "s": "3",
+          "o": "12 repeticiones",
+          "p": "40",
+          "nota": ""
+         }
+        ]
+       },
+       {
+        "t": "Parte central 3",
+        "items": [
+         {
+          "n": "Curl isquiotibial sentado",
+          "s": "3",
+          "o": "12 repeticiones",
+          "p": "40",
+          "nota": ""
+         },
+         {
+          "n": "Vuelo lateral en polea",
+          "s": "3",
+          "o": "12 repeticiones",
+          "p": "40",
+          "nota": ""
+         }
+        ]
+       },
+       {
+        "t": "Elongación final (parado)",
+        "items": [
+         {
+          "n": "Estiramiento cuádriceps",
+          "s": "1",
+          "o": "15 segundos por pierna",
+          "p": "10",
+          "nota": ""
+         },
+         {
+          "n": "Estiramiento gemelos",
+          "s": "1",
+          "o": "15 segundos por pierna",
+          "p": "10",
+          "nota": ""
+         },
+         {
+          "n": "Estiramiento pectoral",
+          "s": "1",
+          "o": "15 segundos por brazo",
+          "p": "10",
+          "nota": ""
+         },
+         {
+          "n": "Estiramiento tríceps",
+          "s": "1",
+          "o": "15 segundos por brazo",
+          "p": "10",
+          "nota": ""
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "dia": 13,
+     "cardio": "Caminata intensa de entre 20 a 30 minutos."
+    }
+   ]
+  },
+  {
+   "semana": 3,
+   "rir": 3,
+   "dias": [
+    {
+     "dia": 15,
+     "entreno": {
+      "nombre": "Día 1 - Gimnasio",
+      "bloques": [
+       {
+        "t": "Entrada en calor aeróbica 5 a 10 minutos",
+        "items": [
+         {
+          "n": "Circunducción de hombro",
+          "s": "2",
+          "o": "3 repeticiones adelante y atrás por brazo",
+          "p": "10",
+          "nota": ""
+         },
+         {
+          "n": "Movilidad escapular",
+          "s": "2",
+          "o": "8 repeticiones",
+          "p": "10",
+          "nota": ""
+         },
+         {
+          "n": "Rotaciones de tronco",
+          "s": "2",
+          "o": "4 repeticiones por lado",
+          "p": "10",
+          "nota": ""
+         },
+         {
+          "n": "Movilidad de cadera",
+          "s": "2",
+          "o": "4 repeticiones por lado",
+          "p": "10",
+          "nota": "Hacer el movimiento amplio y controlado"
+         }
+        ]
+       },
+       {
+        "t": "Parte central 1",
+        "items": [
+         {
+          "n": "Prensa",
+          "s": "3",
+          "o": "10 repeticiones",
+          "p": "40",
+          "nota": ""
+         },
+         {
+          "n": "Press militar en máquina",
+          "s": "3",
+          "o": "8 repeticiones",
+          "p": "40",
+          "nota": ""
+         },
+         {
+          "n": "Crunch abdominal",
+          "s": "3",
+          "o": "12 repeticiones",
+          "p": "40",
+          "nota": ""
+         }
+        ]
+       },
+       {
+        "t": "Parte central 2",
+        "items": [
+         {
+          "n": "Posteriores en máquina",
+          "s": "3",
+          "o": "12 repeticiones",
+          "p": "40",
+          "nota": ""
+         },
+         {
+          "n": "Remo en máquina",
+          "s": "3",
+          "o": "8 repeticiones",
+          "p": "40",
+          "nota": ""
+         },
+         {
+          "n": "Tríceps en polea",
+          "s": "3",
+          "o": "12 repeticiones",
+          "p": "40",
+          "nota": ""
+         }
+        ]
+       },
+       {
+        "t": "Parte central 3",
+        "items": [
+         {
+          "n": "Press pecho en máquina",
+          "s": "3",
+          "o": "8 repeticiones",
+          "p": "40",
+          "nota": ""
+         },
+         {
+          "n": "Face pull",
+          "s": "3",
+          "o": "12 repeticiones",
+          "p": "40",
+          "nota": ""
+         }
+        ]
+       },
+       {
+        "t": "Elongación final (parado)",
+        "items": [
+         {
+          "n": "Estiramiento cuádriceps",
+          "s": "1",
+          "o": "15 segundos por pierna",
+          "p": "10",
+          "nota": ""
+         },
+         {
+          "n": "Estiramiento gemelos",
+          "s": "1",
+          "o": "15 segundos por pierna",
+          "p": "10",
+          "nota": ""
+         },
+         {
+          "n": "Estiramiento pectoral",
+          "s": "1",
+          "o": "15 segundos por brazo",
+          "p": "10",
+          "nota": ""
+         },
+         {
+          "n": "Estiramiento tríceps",
+          "s": "1",
+          "o": "15 segundos por brazo",
+          "p": "10",
+          "nota": ""
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "dia": 17,
+     "cardio": "Caminata intensa de entre 20 a 30 minutos."
+    },
+    {
+     "dia": 18,
+     "entreno": {
+      "nombre": "Día 2 - Gimnasio",
+      "bloques": [
+       {
+        "t": "Entrada en calor aeróbica 5 a 10 minutos",
+        "items": [
+         {
+          "n": "Circunducción de hombro",
+          "s": "2",
+          "o": "3 repeticiones adelante y atrás por brazo",
+          "p": "10",
+          "nota": ""
+         },
+         {
+          "n": "Movilidad escapular",
+          "s": "2",
+          "o": "8 repeticiones",
+          "p": "10",
+          "nota": ""
+         },
+         {
+          "n": "Rotaciones de tronco",
+          "s": "2",
+          "o": "4 repeticiones por lado",
+          "p": "10",
+          "nota": ""
+         },
+         {
+          "n": "Movilidad de cadera",
+          "s": "2",
+          "o": "4 repeticiones por lado",
+          "p": "10",
+          "nota": "Hacer el movimiento amplio y controlado"
+         }
+        ]
+       },
+       {
+        "t": "Parte central 1",
+        "items": [
+         {
+          "n": "Sentadilla en copa",
+          "s": "3",
+          "o": "8 repeticiones",
+          "p": "40",
+          "nota": ""
+         },
+         {
+          "n": "Jalón al pecho",
+          "s": "3",
+          "o": "8 repeticiones",
+          "p": "40",
+          "nota": ""
+         },
+         {
+          "n": "Plancha alta",
+          "s": "3",
+          "o": "20 segundos",
+          "p": "40",
+          "nota": ""
+         }
+        ]
+       },
+       {
+        "t": "Parte central 2",
+        "items": [
+         {
+          "n": "Peso muerto con mancuernas",
+          "s": "3",
+          "o": "8 repeticiones",
+          "p": "40",
+          "nota": ""
+         },
+         {
+          "n": "Apertura a 45° con mancuernas",
+          "s": "3",
+          "o": "12 repeticiones",
+          "p": "40",
+          "nota": ""
+         },
+         {
+          "n": "Curl de bíceps con mancuernas",
+          "s": "3",
+          "o": "12 repeticiones",
+          "p": "40",
+          "nota": ""
+         }
+        ]
+       },
+       {
+        "t": "Parte central 3",
+        "items": [
+         {
+          "n": "Curl isquiotibial sentado",
+          "s": "3",
+          "o": "12 repeticiones",
+          "p": "40",
+          "nota": ""
+         },
+         {
+          "n": "Vuelo lateral en polea",
+          "s": "3",
+          "o": "12 repeticiones",
+          "p": "40",
+          "nota": ""
+         }
+        ]
+       },
+       {
+        "t": "Elongación final (parado)",
+        "items": [
+         {
+          "n": "Estiramiento cuádriceps",
+          "s": "1",
+          "o": "15 segundos por pierna",
+          "p": "10",
+          "nota": ""
+         },
+         {
+          "n": "Estiramiento gemelos",
+          "s": "1",
+          "o": "15 segundos por pierna",
+          "p": "10",
+          "nota": ""
+         },
+         {
+          "n": "Estiramiento pectoral",
+          "s": "1",
+          "o": "15 segundos por brazo",
+          "p": "10",
+          "nota": ""
+         },
+         {
+          "n": "Estiramiento tríceps",
+          "s": "1",
+          "o": "15 segundos por brazo",
+          "p": "10",
+          "nota": ""
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "dia": 20,
+     "cardio": "Caminata intensa de entre 20 a 30 minutos."
+    }
+   ]
+  }
+ ],
+ "videos": {
+  "Circunducción de hombro": "https://youtu.be/2LWFYoBjS5I",
+  "Movilidad escapular": "https://youtu.be/kctm9ouv5GU",
+  "Rotaciones de tronco": "https://youtu.be/8ZhHlY4Aq_Y",
+  "Movilidad de cadera": "https://youtu.be/5zdTIdhtZjU",
+  "Prensa": "https://youtu.be/ddfmGBWmB88",
+  "Press militar en máquina": "https://youtu.be/epNNDB486H4",
+  "Crunch abdominal": "https://youtu.be/dCXP5MiZQNc",
+  "Posteriores en máquina": "https://www.youtube.com/shorts/lIFgDnqn0nM",
+  "Remo en máquina": "https://youtu.be/tgio-MKb4P8",
+  "Tríceps en polea": "https://www.youtube.com/watch?v=KQL18Jw9-r4",
+  "Press pecho en máquina": "https://youtu.be/NwxHu5BSiKQ",
+  "Face pull": "https://youtu.be/R1FeK4isaHE",
+  "Sentadilla en copa": "https://youtu.be/4vdE4BQJdIM",
+  "Jalón al pecho": "https://youtu.be/JnydM6cjiSc",
+  "Plancha alta": "https://youtu.be/OsO8HdLap-o",
+  "Peso muerto con mancuernas": "https://youtu.be/W5FS9E0Lib4",
+  "Apertura a 45° con mancuernas": "https://youtu.be/TOIr5rfpMII",
+  "Curl de bíceps con mancuernas": "https://youtu.be/ToxLEnNgKXA",
+  "Curl isquiotibial sentado": "https://youtu.be/8I7lYLxvAf0",
+  "Vuelo lateral en polea": "https://youtu.be/wv1UPx6dhjE",
+  "Estiramiento cuádriceps": "https://youtu.be/U7PnWGfijZk",
+  "Estiramiento gemelos": "https://youtu.be/bEzz535i95Q",
+  "Estiramiento pectoral": "https://youtu.be/5reQDGL1cA4",
+  "Estiramiento tríceps": "https://youtu.be/w9VqoLEVe8Y"
+ }
+}

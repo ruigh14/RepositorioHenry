@@ -13,6 +13,7 @@ La actualización es MANUAL: cuando Nacho dice "actualizá <cliente>", se vuelve
 | Cliente | Programa en Harbiz | Link |
 |---|---|---|
 | Nicolás (`nicolas`) | PLAN fuerza (id YZezb8m8mNTiih2tQ), arranca el lunes 28/12/2026 | https://claude.ai/artifact/1trLimuQGvr9dXxqEph4Dx |
+| Mariano (`mariano`) | Armado en la app (Día 3 de Nicolás + Día 2 nuevo, 2 días de gimnasio, 3 semanas), arranca el lunes 28/12/2026; no está en Harbiz | https://claude.ai/artifact/5VvTWZGCKt2qQEPmbaLDBP |
 
 ## Dominio propio: app.metodorenova.fit
 `build.py <clave>` también arma `metodo40-app/sitio/` (portada sin lista de clientes + `/<clave>/index.html` + robots.txt que pide no indexar). Esa carpeta se sube a Netlify (sitio conectado al subdominio `app` de metodorenova.fit con un CNAME en Namecheap; el dominio raíz y `www` siguen siendo de la tienda de Impultienda: no tocarlos). Link de cada cliente: `https://app.metodorenova.fit/<clave>/`.
