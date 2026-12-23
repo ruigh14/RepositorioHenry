@@ -279,11 +279,11 @@
           "nota": ""
          },
          {
-          "n": "Caminata lateral con banda",
+          "n": "Caminata lateral",
           "s": "3",
           "o": "10 pasos para cada lado",
           "p": "60",
-          "nota": ""
+          "nota": "Sin banda: piernas semiflexionadas, sin juntar los pies"
          }
         ]
        },
@@ -291,23 +291,23 @@
         "t": "Parte central 2",
         "items": [
          {
-          "n": "Peso muerto con mancuernas",
+          "n": "Peso muerto con barra",
           "s": "3",
           "o": "8 repeticiones",
           "p": "30",
           "nota": ""
          },
          {
-          "n": "Curl de bíceps con mancuernas",
+          "n": "Bíceps con barra",
           "s": "3",
           "o": "10 repeticiones",
           "p": "30",
           "nota": ""
          },
          {
-          "n": "Plancha lateral",
+          "n": "Espinales tras nuca",
           "s": "3",
-          "o": "10 segundos por lado",
+          "o": "10 repeticiones",
           "p": "60",
           "nota": ""
          }
@@ -324,7 +324,7 @@
           "nota": ""
          },
          {
-          "n": "Curl isquiotibial sentado",
+          "n": "Elevación de cadera con barra",
           "s": "3",
           "o": "8 repeticiones",
           "p": "30",
@@ -1525,6 +1525,11 @@
   "Caminata lateral con banda": "https://youtu.be/9faUDUm7dAc",
   "Peso muerto con mancuernas": "https://youtu.be/W5FS9E0Lib4",
   "Curl isquiotibial sentado": "https://youtu.be/8I7lYLxvAf0",
+  "Caminata lateral": "https://www.youtube.com/watch?v=sP58KYfQFmI",
+  "Peso muerto con barra": "https://youtu.be/MeXBpLzezlw",
+  "Bíceps con barra": "https://www.youtube.com/watch?v=YrHW1rXdT2s",
+  "Espinales tras nuca": "https://www.youtube.com/shorts/s2gHYfYLCss",
+  "Elevación de cadera con barra": "https://www.youtube.com/watch?v=Pgrrx3GV-4E",
   "Marcha en el lugar": "https://youtu.be/Zsygt0rh8FQ",
   "Apertura a 45° con mancuernas": "https://youtu.be/TOIr5rfpMII",
   "Sentadilla isométrica": "https://youtu.be/ary1hRjEg_s",

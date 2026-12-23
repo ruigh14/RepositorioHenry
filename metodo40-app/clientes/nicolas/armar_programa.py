@@ -22,9 +22,9 @@ DIA2 = {"nombre": "Día 2 - Semana 1 - Mes 1", "bloques": [
     B("Entrada en calor aeróbica 5 a 10 minutos", ("Apertura de tren superior", "2", "3 repeticiones por lado", "10"), ("Rotaciones de tronco", "2", "4 repeticiones por lado", "10"),
       ("Movilidad escapular", "2", "6 repeticiones", "10"), ("Movilidad de cadera", "2", "4 repeticiones por lado", "10"),
       ("Circunducción externa de cadera", "2", "3 repeticiones por lado", "10", "Hacer el movimiento amplio y controlado"), ("Psoas dinámico", "2", "3 repeticiones por pierna", "10")),
-    B("Parte central 1", ("Subidas laterales al cajón", "3", "8 repeticiones por pierna", "30"), ("Press militar con barra", "3", "8 repeticiones", "30"), ("Caminata lateral con banda", "3", "10 pasos para cada lado", "60")),
-    B("Parte central 2", ("Peso muerto con mancuernas", "3", "8 repeticiones", "30"), ("Curl de bíceps con mancuernas", "3", "10 repeticiones", "30"), ("Plancha lateral", "3", "10 segundos por lado", "60")),
-    B("Parte central 3", ("Remo unilateral con mancuerna", "3", "8 repeticiones por brazo", "30"), ("Curl isquiotibial sentado", "3", "8 repeticiones", "30"), ("Marcha en el lugar", "3", "20 segundos", "60")),
+    B("Parte central 1", ("Subidas laterales al cajón", "3", "8 repeticiones por pierna", "30"), ("Press militar con barra", "3", "8 repeticiones", "30"), ("Caminata lateral", "3", "10 pasos para cada lado", "60", "Sin banda: piernas semiflexionadas, sin juntar los pies")),
+    B("Parte central 2", ("Peso muerto con barra", "3", "8 repeticiones", "30"), ("Bíceps con barra", "3", "10 repeticiones", "30"), ("Espinales tras nuca", "3", "10 repeticiones", "60")),
+    B("Parte central 3", ("Remo unilateral con mancuerna", "3", "8 repeticiones por brazo", "30"), ("Elevación de cadera con barra", "3", "8 repeticiones", "30"), ("Marcha en el lugar", "3", "20 segundos", "60")),
     B("Elongación final", ("Estiramiento ECOM", "1", "15 segundos por lado", "10"), ("Estiramiento paravertebrales", "1", "15 segundos", "10"), ("Estiramiento aductor", "1", "15 segundos por pierna", "10"),
       ("Estiramiento glúteo", "1", "15 segundos por pierna", "10"), ("Estiramiento cuádriceps", "1", "15 segundos por pierna", "10"), ("Estiramiento gemelos", "1", "15 segundos por pierna", "10"))]}
 DIA3 = {"nombre": "Día 3 - Semana 1 - Mes 1", "bloques": [
@@ -89,7 +89,7 @@ VIDEOS = {
  "VUELO FRONTAL CON MANCUERNA": "https://youtu.be/ZqM-KBMksoM", "Skipping en el lugar": "https://youtu.be/PyuFTClaUXE", "Remo mentón banda": "https://www.youtube.com/watch?v=ub5uzbMtETA",
  "Fondos de tríceps en banco": "https://youtu.be/FqLq6-WRoqw", "Vitalizaciones con mancerna": "https://youtu.be/pFlnmZznSoA", "Subidas laterales al cajón": "https://youtu.be/UscNUa59RNU",
  "Press militar con barra": "https://youtu.be/a_WNogEI2Wk", "Caminata lateral con banda": "https://youtu.be/9faUDUm7dAc", "Peso muerto con mancuernas": "https://youtu.be/W5FS9E0Lib4",
- "Curl isquiotibial sentado": "https://youtu.be/8I7lYLxvAf0", "Marcha en el lugar": "https://youtu.be/Zsygt0rh8FQ", "Apertura a 45° con mancuernas": "https://youtu.be/TOIr5rfpMII",
+ "Curl isquiotibial sentado": "https://youtu.be/8I7lYLxvAf0", "Caminata lateral": "https://www.youtube.com/watch?v=sP58KYfQFmI", "Peso muerto con barra": "https://youtu.be/MeXBpLzezlw", "Bíceps con barra": "https://www.youtube.com/watch?v=YrHW1rXdT2s", "Espinales tras nuca": "https://www.youtube.com/shorts/s2gHYfYLCss", "Elevación de cadera con barra": "https://www.youtube.com/watch?v=Pgrrx3GV-4E", "Marcha en el lugar": "https://youtu.be/Zsygt0rh8FQ", "Apertura a 45° con mancuernas": "https://youtu.be/TOIr5rfpMII",
  "Sentadilla isométrica": "https://youtu.be/ary1hRjEg_s", "Remo al mentón con barra": "https://youtu.be/ZloCEUF7IuA", "Patada lateral con banda": "https://youtu.be/baOr4FFm2Vw",
  "Abdominales bicicleta": "https://youtu.be/KURCyY_ctnI", "Gemelos en Smith": "https://youtu.be/fE2qWf0ptNs", "Estiramiento ECOM": "https://youtu.be/KrD60P5vUlg",
  "Estiramiento cuádriceps": "https://youtu.be/U7PnWGfijZk", "Estiramiento pectoral": "https://youtu.be/5reQDGL1cA4", "Estiramiento tríceps": "https://youtu.be/w9VqoLEVe8Y",
