@@ -11,7 +11,7 @@
     {
      "dia": 1,
      "entreno": {
-      "nombre": "Día 1",
+      "nombre": "Día 1 - Casa",
       "bloques": [
        {
         "t": "Entrada en calor aeróbica 5 a 10 minutos",
@@ -212,7 +212,7 @@
     {
      "dia": 3,
      "entreno": {
-      "nombre": "Día 2 - Semana 1 - Mes 1",
+      "nombre": "Día 2 - Casa",
       "bloques": [
        {
         "t": "Entrada en calor aeróbica 5 a 10 minutos",
@@ -598,7 +598,7 @@
     {
      "dia": 8,
      "entreno": {
-      "nombre": "Día 1",
+      "nombre": "Día 1 - Casa",
       "bloques": [
        {
         "t": "Entrada en calor aeróbica 5 a 10 minutos",
@@ -901,7 +901,7 @@
     {
      "dia": 15,
      "entreno": {
-      "nombre": "Día 1",
+      "nombre": "Día 1 - Casa",
       "bloques": [
        {
         "t": "Entrada en calor aeróbica 5 a 10 minutos",
@@ -1204,7 +1204,7 @@
     {
      "dia": 22,
      "entreno": {
-      "nombre": "Día 1",
+      "nombre": "Día 1 - Casa",
       "bloques": [
        {
         "t": "Entrada en calor aeróbica 5 a 10 minutos",

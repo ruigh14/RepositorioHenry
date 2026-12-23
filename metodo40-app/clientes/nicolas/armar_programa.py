@@ -69,6 +69,13 @@ for w in SEMANAS:
     w["dias"] = [d for d in w["dias"] if not (d.get("entreno") or {}).get("nombre", "").startswith("Día 3")]
     w["dias"].append({"dia": 5 + 7 * (n - 1), "entreno": dia3_gym(n)})
     w["dias"].sort(key=lambda d: d["dia"])
+# Nombres en la app (Nacho, 23/12/2026): Día 1 Casa, Día 2 Casa, Día 3 Gimnasio
+for w in SEMANAS:
+    for d in w["dias"]:
+        e = d.get("entreno")
+        if e and e["nombre"].startswith("Día 1"): e["nombre"] = "Día 1 - Casa"
+        elif e and e["nombre"].startswith("Día 2"): e["nombre"] = "Día 2 - Casa"
+        elif e and e["nombre"].startswith("Día 3"): e["nombre"] = "Día 3 - Gimnasio"
 # RIR de las partes centrales por semana (Nacho, 23/12/2026)
 RIR = {1: 4, 2: 3, 3: 3, 4: 4}
 for w in SEMANAS: w["rir"] = RIR[w["semana"]]
