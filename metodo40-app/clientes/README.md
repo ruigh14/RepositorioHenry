@@ -4,6 +4,7 @@ Cada cliente tiene su carpeta con:
 - `armar_programa.py` → `programa.json`: copia de su programa de Harbiz (semanas, días, bloques, ejercicios, series, objetivo, pausa, nota) y el video de cada ejercicio (de la biblioteca de Nacho en Harbiz).
 - `acceso.json`: solo la huella SHA-256 de su contraseña (en mayúsculas). La contraseña no se guarda en el repositorio.
 - `artifact.txt`: el link de su app.
+- Foto de cada ejercicio: un cuadro de su video de YouTube, guardado en `clientes/fotos/<id>.jpg` (lo baja `build.py`; necesita img.youtube.com habilitado en el entorno). Si falta alguna foto, el build se frena: así todos los ejercicios tienen foto siempre.
 
 Armar o actualizar: `cd metodo40-app/app && python3 build.py <clave>` → `dist-<clave>/index.html`, y volver a subir ese archivo al mismo artifact (mismo link: los datos del cliente quedan en su celular).
 La actualización es MANUAL: cuando Nacho dice "actualizá <cliente>", se vuelve a leer el programa en Harbiz (list_programs + get_program con expand, semana por semana), se reescribe `armar_programa.py` y se vuelve a subir.

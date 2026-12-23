@@ -53,6 +53,29 @@ art = re.sub(r"<!doctype html>|</?html[^>]*>|</?head>|</?body>|<meta charset[^>]
 print("dist/index.html ·", len(html) // 1024, "KB ·", len(usados), "ejercicios")
 
 
+def fotos_videos(videos):
+    """Foto de cada ejercicio = cuadro del video de YouTube (mqdefault, 320×180), guardada en clientes/fotos/<id>.jpg.
+    Se baja una sola vez (necesita img.youtube.com habilitado en el entorno); si falta alguna, el build se frena."""
+    import subprocess
+    carpeta = HERE.parent / "clientes" / "fotos"; carpeta.mkdir(exist_ok=True)
+    out, faltan = {}, []
+    for nombre, url in videos.items():
+        m = re.search(r"(?:youtu\.be/|v=|shorts/)([\w-]{11})", url)
+        if not m: faltan.append(nombre); continue
+        f = carpeta / f"{m.group(1)}.jpg"
+        if not f.exists():
+            subprocess.run(["curl", "-sf", "--max-time", "20", "-o", str(f), f"https://img.youtube.com/vi/{m.group(1)}/mqdefault.jpg"])
+        if f.exists() and f.stat().st_size > 1000:
+            from PIL import Image; import io
+            im = Image.open(f).convert("RGB"); im.thumbnail((240, 240)); buf = io.BytesIO(); im.save(buf, "JPEG", quality=72)
+            out[nombre] = "data:image/jpeg;base64," + base64.b64encode(buf.getvalue()).decode()
+        else:
+            f.unlink(missing_ok=True); faltan.append(nombre)
+    if faltan:
+        sys.exit("Faltan fotos de: " + ", ".join(faltan))
+    return out
+
+
 def cliente(clave):
     """App de un cliente: su programa de Harbiz, contraseña propia y su propio almacenamiento en el celular."""
     cdir = HERE.parent / "clientes" / clave
@@ -61,7 +84,8 @@ def cliente(clave):
     app = (HERE / "app.html").read_text(encoding="utf-8")
     estilo = app[app.index("<style>"):app.index("</style>") + 8]
     graf = app[app.index("function linea("):app.index("let grafMed")]
-    datos = {"programa": prog, "clave": clave, "nombre": prog["cliente"], "hash": acc["hash"], "wa": "https://wa.me/5491133209619"}
+    fotos = fotos_videos(prog["videos"])
+    datos = {"fotos": fotos, "programa": prog, "clave": clave, "nombre": prog["cliente"], "hash": acc["hash"], "wa": "https://wa.me/5491133209619"}
     h = ((HERE / "cliente.html").read_text(encoding="utf-8").replace("/*ESTILO*/", estilo.replace("/*TOKENS*/", raiz))
          .replace("/*GRAFICOS*/", graf).replace("/*DATOS*/", json.dumps(datos, ensure_ascii=False))
          .replace("/*LOGO*/", logo).replace("/*NOMBRE*/", prog["cliente"]))

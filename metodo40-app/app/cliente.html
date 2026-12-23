@@ -106,7 +106,8 @@ function inicio() {
 
 function exCard(it, central) {
   const url = P.videos[it.n];
-  return `<div class="ex" style="grid-template-columns:1fr"><div>
+  const foto = (D.fotos || {})[it.n];
+  return `<div class="ex">${foto ? (url ? `<a href="${esc(url)}" target="_blank" rel="noopener" aria-label="Ver video de ${esc(it.n)}"><img src="${foto}" alt=""></a>` : `<img src="${foto}" alt="">`) : `<div></div>`}<div>
     <b>${esc(it.n)}</b><span class="dosis">${esc(it.s)} × ${esc(it.o)}${it.p ? ` · pausa ${esc(it.p)} s` : ""}</span><br>
     ${it.nota ? `<span class="mus">${esc(it.nota)}</span><br>` : ""}
     ${url ? `<a class="v" href="${esc(url)}" target="_blank" rel="noopener">▶ Ver video</a>` : ""}</div>
