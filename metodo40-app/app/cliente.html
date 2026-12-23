@@ -43,6 +43,13 @@ const ENTRENOS = []; P.semanas.forEach(w => w.dias.forEach(d => { if (d.entreno)
 const PAUSA = (() => { for (const w of P.semanas) for (const d of w.dias) if (d.extra) return d.extra; return null; })();
 const CARDIO = (() => { for (const w of P.semanas) for (const d of w.dias) if (d.cardio) return d.cardio; return null; })();
 const hechos = () => (S.sesiones || []).length;
+const hechosSet = () => new Set((S.sesiones || []).map((x, i) => x.idx ?? i));
+const proxIdx = () => { const h = hechosSet(); for (let i = 0; i < ENTRENOS.length; i++) if (!h.has(i)) return i; return -1; };
+const INICIO = P.inicio ? new Date(P.inicio + "T00:00:00") : null;
+const fechaDia = d => INICIO ? new Date(INICIO.getTime() + (d - 1) * 864e5) : null;
+const fmt = f => f.toLocaleDateString("es-AR", {weekday: "long", day: "numeric", month: "numeric"});
+const hoyLocal = () => { const t = new Date(); t.setHours(0, 0, 0, 0); return t; };
+const antesDeEmpezar = () => INICIO && hoyLocal() < INICIO;
 const esCentral = t => /central/i.test(t);
 const esTiempo = o => /segundo/i.test(o);
 
@@ -108,19 +115,21 @@ function exCard(it, central) {
 }
 
 function hoy() {
-  const n = hechos();
-  if (n >= ENTRENOS.length) {
-    $("#app").innerHTML = `<h1>¡Terminaste <span>tu programa!</span></h1><div class="card">Completaste los ${ENTRENOS.length} entrenamientos de ${esc(P.programa)}. Avisale a Nacho para que te cargue el próximo.</div>
+  const prox = proxIdx(), cur = S.elegido ?? prox, rep = hechosSet().has(cur);
+  if (cur < 0) {
+    $("#app").innerHTML = `<h1>¡Terminaste <span>tu programa!</span></h1><div class="card">Completaste los ${ENTRENOS.length} entrenamientos de ${esc(P.programa)}. Avisale a Nacho para que te cargue el próximo. Mientras, podés repetir cualquiera desde Programa.</div>
       <a class="btn" href="${WA("Hola Nacho, soy " + D.nombre + ". Terminé " + P.programa + ", ¿me cargás el próximo?")}" target="_blank" rel="noopener">Avisarle a Nacho</a>`;
     return;
   }
-  const e = ENTRENOS[n], k = S.parte ?? -1, partes = e.bloques;
+  const e = ENTRENOS[cur], n = cur, k = S.parte ?? -1, partes = e.bloques;
   document.body.classList.add("wiz");
   if (k < 0) {
     const md = (S.medidas || []).slice(-1)[0], dias = md ? Math.floor((Date.now() - new Date(md.fecha + "T00:00:00")) / 864e5) : 99;
     $("#app").innerHTML = `
     <div class="hero"><div class="k">${esc(P.programa)} · Semana ${e.semana} de ${P.semanas.length}</div>
-      <div class="big">${esc(e.nombre)}</div><div>Entrenamiento ${n + 1} de ${ENTRENOS.length}</div></div>
+      <div class="big">${esc(e.nombre)}</div><div>Entrenamiento ${n + 1} de ${ENTRENOS.length}${rep ? " · lo repetís" : ""}</div></div>
+    ${antesDeEmpezar() ? `<div class="card"><b>Tu programa arranca el ${fmt(INICIO)}.</b> Ya podés mirar las rutinas y los videos.</div>` : ""}
+    ${S.elegido != null && S.elegido !== prox ? `<button class="btn ghost" id="volver" style="margin-top:0;margin-bottom:12px">Volver al sugerido</button>` : ""}
     ${(S.perfil.dolores || []).length ? `<div class="alert"><b>Tenés una molestia marcada.</b> Si el dolor pasa de 3 sobre 10 o empeora al día siguiente, frená y consultá.
       <a class="btn" href="${WA("Hola, soy " + D.nombre + ". Quiero consultar con el equipo médico de RENOVA por un dolor.")}" target="_blank" rel="noopener">Consultar con el equipo médico de RENOVA</a></div>` : ""}
     ${dias >= 7 ? `<div class="alert" style="border-color:var(--m40-negro)"><b style="color:var(--m40-negro)">Toca medir:</b> cargá tu peso y tu cintura en Progreso.</div>` : ""}
@@ -137,28 +146,34 @@ function hoy() {
       <div class="navp"><button class="btn ghost" id="ant">Atrás</button><button class="btn" id="sig">${k === partes.length - 1 ? "Terminar sesión" : "Siguiente"}</button></div>`;
   }
   document.querySelectorAll("[data-ex]").forEach(i => i.oninput = () => { ((S.tmp ||= {})[i.dataset.ex] ||= [])[+i.dataset.s] = i.value; save(); });
+  if ($("#volver")) $("#volver").onclick = () => { delete S.elegido; S.tmp = {}; save(); hoy(); };
   if ($("#ant")) $("#ant").onclick = () => { S.parte = k - 1; save(); hoy(); };
   $("#sig").onclick = () => {
     if (k < partes.length - 1) { S.parte = k + 1; save(); hoy(); scrollTo(0, 0); return; }
     const cargas = {};
     for (const [id, arr] of Object.entries(S.tmp || {})) cargas[id] = arr.map(v => v ? +String(v).replace(",", ".") : null);
-    S.sesiones.push({fecha: hoyISO(), nombre: e.nombre, semana: e.semana, cargas}); S.parte = -1; S.tmp = {}; save();
+    S.sesiones.push({fecha: hoyISO(), idx: cur, nombre: e.nombre, semana: e.semana, cargas}); S.parte = -1; S.tmp = {}; delete S.elegido; save();
     toast(`¡Entrenamiento ${S.sesiones.length} guardado!`); hoy(); scrollTo(0, 0);
   };
 }
 
 function programa() {
-  const n = hechos(); let idx = 0;
-  $("#app").innerHTML = `<h1>Tu <span>programa</span></h1><p class="muted" style="margin-top:6px">${esc(P.programa)} · ${esc(P.descripcion)}</p>
+  const h = hechosSet(), prox = proxIdx(), hoyT = hoyLocal().getTime(); let idx = 0;
+  $("#app").innerHTML = `<h1>Tu <span>programa</span></h1><p class="muted" style="margin-top:6px">${esc(P.programa)} · ${esc(P.descripcion)}${INICIO ? ` · Arranca el ${fmt(INICIO)}` : ""}</p>
+  <p class="muted">Tocá <b>Hacer este</b> para hacer o repetir cualquier entrenamiento.</p>
   ${P.semanas.map(w => `<div class="prog-w">Semana ${w.semana}</div><div class="card">${w.dias.map(d => {
     let tag = "";
-    if (d.entreno) { tag = idx < n ? `<span class="ok-tag">✓ Hecho</span>` : idx === n ? `<span class="sig-tag">Próximo</span>` : ""; idx++; }
-    return `<div class="dia"><div class="n">Día ${((d.dia - 1) % 7) + 1}</div><div class="c">
-      ${d.entreno ? `<b>${esc(d.entreno.nombre)}${tag}</b><span class="muted">${d.entreno.bloques.map(b => esc(b.t)).join(" · ")}</span>` : ""}
+    let btn = "";
+    if (d.entreno) { tag = h.has(idx) ? `<span class="ok-tag">✓ Hecho</span>` : idx === prox ? `<span class="sig-tag">Próximo</span>` : "";
+      btn = `<button class="btn ghost" data-hacer="${idx}" style="padding:10px;margin-top:8px;font-size:14px">${h.has(idx) ? "Repetir" : "Hacer este"}</button>`; idx++; }
+    const f = fechaDia(d.dia), esHoy = f && f.getTime() === hoyT;
+    return `<div class="dia"><div class="n">${f ? f.toLocaleDateString("es-AR", {weekday: "short"}) + "<br>" + f.getDate() + "/" + (f.getMonth() + 1) : "Día " + (((d.dia - 1) % 7) + 1)}${esHoy ? "<br><span style=\"color:var(--m40-rojo)\">Hoy</span>" : ""}</div><div class="c">
+      ${d.entreno ? `<b>${esc(d.entreno.nombre)}${tag}</b><span class="muted">${d.entreno.bloques.map(b => esc(b.t)).join(" · ")}</span>${btn}` : ""}
       ${d.cardio ? `<b>Cardio</b><span class="muted">${esc(d.cardio)}</span>` : ""}
       ${d.extra ? `<details style="margin-top:6px"><summary><b>${esc(d.extra.nombre)}</b></summary>${d.extra.bloques.map(b => b.items.map(it => exCard(it, false)).join("")).join("")}</details>` : ""}
       ${d.metricas ? `<span class="muted">· Métricas personales</span> ` : ""}${d.foto ? `<span class="muted">· Foto de progreso</span>` : ""}
     </div></div>`; }).join("")}</div>`).join("")}`;
+  document.querySelectorAll("[data-hacer]").forEach(b => b.onclick = () => { S.elegido = +b.dataset.hacer; S.parte = -1; S.tmp = {}; save(); vista = "hoy"; render(); });
 }
 
 /*GRAFICOS*/
@@ -172,7 +187,7 @@ function progreso() {
   const ptsMed = med.filter(m => m[grafMed]).map(m => ({f: m.fecha, v: +m[grafMed]}));
   $("#app").innerHTML = `<h1>Mi <span>progreso</span></h1>
   <div class="kpis" style="margin-top:12px">
-    <div class="kpi"><b>${ses.length}/${ENTRENOS.length}</b><span>Entrenamientos</span></div><div class="kpi"><b>${Math.min(P.semanas.length, ENTRENOS[Math.min(ses.length, ENTRENOS.length - 1)].semana)}/${P.semanas.length}</b><span>Semana</span></div>
+    <div class="kpi"><b>${hechosSet().size}/${ENTRENOS.length}</b><span>Entrenamientos</span></div><div class="kpi"><b>${Math.min(P.semanas.length, ENTRENOS[proxIdx() < 0 ? ENTRENOS.length - 1 : proxIdx()].semana)}/${P.semanas.length}</b><span>Semana</span></div>
     <div class="kpi"><b>${u.peso || "–"}</b><span>Peso (${dif(u.peso, p0.peso)} kg)</span></div><div class="kpi"><b>${u.cintura || "–"}</b><span>Cintura (${dif(u.cintura, p0.cintura)} cm)</span></div>
   </div>
   <div class="card"><h2>Tu <span>cuerpo</span></h2>

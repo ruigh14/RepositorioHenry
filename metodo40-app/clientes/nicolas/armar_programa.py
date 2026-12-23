@@ -66,6 +66,6 @@ VIDEOS = {
  "Estiramiento gemelos": "https://youtu.be/bEzz535i95Q",
  "Bird dog": "https://youtu.be/kyNrWqz1iqs", "Curl de bíceps con mancuernas": "https://youtu.be/ToxLEnNgKXA", "Movilidad escapular": "https://youtu.be/kctm9ouv5GU", "Plancha alta": "https://youtu.be/OsO8HdLap-o", "Plancha lateral": "https://youtu.be/bxQgU1eK4dc", "Press francés con mancuernas": "https://youtu.be/bE-34UluKFA", "Remo unilateral con mancuerna": "https://youtu.be/6a1emLHfGYg", "Estiramiento de pose del niño (Child Pose Stretch)": "https://www.youtube.com/watch?v=Y04NwZsuoH4",
 }
-json.dump({"cliente": "Nicolás", "programa": "PLAN fuerza", "descripcion": "Primer mes de recomposición corporal", "harbiz_actualizado": "2026-12-21",
+json.dump({"cliente": "Nicolás", "programa": "PLAN fuerza", "descripcion": "Primer mes de recomposición corporal", "harbiz_actualizado": "2026-12-21", "inicio": "2026-12-28",
            "semanas": SEMANAS, "videos": VIDEOS}, open("programa.json", "w"), ensure_ascii=False, indent=1)
 print("ok")

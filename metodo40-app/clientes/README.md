@@ -10,4 +10,4 @@ La actualización es MANUAL: cuando Nacho dice "actualizá <cliente>", se vuelve
 
 | Cliente | Programa en Harbiz | Link |
 |---|---|---|
-| Nicolás (`nicolas`) | PLAN fuerza (id YZezb8m8mNTiih2tQ) | https://claude.ai/artifact/1trLimuQGvr9dXxqEph4Dx |
+| Nicolás (`nicolas`) | PLAN fuerza (id YZezb8m8mNTiih2tQ), arranca el lunes 28/12/2026 | https://claude.ai/artifact/1trLimuQGvr9dXxqEph4Dx |
