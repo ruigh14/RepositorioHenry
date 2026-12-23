@@ -443,7 +443,7 @@
     {
      "dia": 5,
      "entreno": {
-      "nombre": "Día 3 - Semana 1 - Mes 1",
+      "nombre": "Día 3 - Gimnasio",
       "bloques": [
        {
         "t": "Entrada en calor aeróbica 5 a 10 minutos",
@@ -456,18 +456,18 @@
           "nota": ""
          },
          {
-          "n": "Cat Cow",
+          "n": "Movilidad escapular",
           "s": "2",
-          "o": "6 repeticiones",
+          "o": "8 repeticiones",
           "p": "10",
           "nota": ""
          },
          {
-          "n": "Bird dog",
+          "n": "Rotaciones de tronco",
           "s": "2",
-          "o": "5 repeticiones por lado",
+          "o": "4 repeticiones por lado",
           "p": "10",
-          "nota": "Hacer el movimiento amplio y controlado"
+          "nota": ""
          },
          {
           "n": "Movilidad de cadera",
@@ -475,13 +475,6 @@
           "o": "4 repeticiones por lado",
           "p": "10",
           "nota": "Hacer el movimiento amplio y controlado"
-         },
-         {
-          "n": "Movilidad de cadera",
-          "s": "2",
-          "o": "6 repeticiones por lado",
-          "p": "10",
-          "nota": ""
          }
         ]
        },
@@ -489,24 +482,24 @@
         "t": "Parte central 1",
         "items": [
          {
-          "n": "Sentadilla en copa",
+          "n": "Prensa",
           "s": "3",
           "o": "8 repeticiones",
-          "p": "30",
+          "p": "40",
           "nota": ""
          },
          {
-          "n": "Apertura a 45° con mancuernas",
+          "n": "Press militar en máquina",
+          "s": "3",
+          "o": "8 repeticiones",
+          "p": "40",
+          "nota": ""
+         },
+         {
+          "n": "Crunch abdominal",
           "s": "3",
           "o": "10 repeticiones",
-          "p": "30",
-          "nota": ""
-         },
-         {
-          "n": "Plancha alta",
-          "s": "3",
-          "o": "15 segundos",
-          "p": "60",
+          "p": "40",
           "nota": ""
          }
         ]
@@ -515,24 +508,24 @@
         "t": "Parte central 2",
         "items": [
          {
-          "n": "Sentadilla isométrica",
+          "n": "Vuelo posterior",
           "s": "3",
-          "o": "15 segundos",
-          "p": "30",
+          "o": "10 repeticiones",
+          "p": "40",
           "nota": ""
          },
          {
-          "n": "Remo al mentón con barra",
+          "n": "Remo en máquina",
           "s": "3",
           "o": "8 repeticiones",
-          "p": "30",
+          "p": "40",
           "nota": ""
          },
          {
-          "n": "Patada lateral con banda",
+          "n": "Tríceps en polea",
           "s": "3",
-          "o": "10 repeticiones por pierna",
-          "p": "60",
+          "o": "10 repeticiones",
+          "p": "40",
           "nota": ""
          }
         ]
@@ -541,75 +534,26 @@
         "t": "Parte central 3",
         "items": [
          {
-          "n": "Press francés con mancuernas",
-          "s": "3",
-          "o": "10 repeticiones",
-          "p": "30",
-          "nota": ""
-         },
-         {
-          "n": "Abdominales bicicleta",
-          "s": "3",
-          "o": "10 segundos",
-          "p": "30",
-          "nota": ""
-         },
-         {
-          "n": "Gemelos en Smith",
+          "n": "Press pecho en máquina",
           "s": "3",
           "o": "8 repeticiones",
-          "p": "60",
+          "p": "40",
+          "nota": ""
+         },
+         {
+          "n": "Face pull",
+          "s": "3",
+          "o": "10 repeticiones",
+          "p": "40",
           "nota": ""
          }
         ]
        },
        {
-        "t": "Elongación final",
+        "t": "Elongación final (parado)",
         "items": [
          {
-          "n": "Estiramiento pectoral",
-          "s": "1",
-          "o": "15 segundos por brazo",
-          "p": "10",
-          "nota": ""
-         },
-         {
-          "n": "Estiramiento aductor",
-          "s": "1",
-          "o": "15 segundos por pierna",
-          "p": "10",
-          "nota": ""
-         },
-         {
-          "n": "Estiramiento tríceps",
-          "s": "1",
-          "o": "15 segundos por brazo",
-          "p": "10",
-          "nota": ""
-         },
-         {
           "n": "Estiramiento cuádriceps",
-          "s": "1",
-          "o": "15 segundos por pierna",
-          "p": "10",
-          "nota": ""
-         },
-         {
-          "n": "Apanasana",
-          "s": "1",
-          "o": "15 segundos",
-          "p": "10",
-          "nota": ""
-         },
-         {
-          "n": "Estiramiento de pose del niño (Child Pose Stretch)",
-          "s": "1",
-          "o": "15 segundos",
-          "p": "10",
-          "nota": ""
-         },
-         {
-          "n": "Estiramiento glúteo",
           "s": "1",
           "o": "15 segundos por pierna",
           "p": "10",
@@ -619,6 +563,20 @@
           "n": "Estiramiento gemelos",
           "s": "1",
           "o": "15 segundos por pierna",
+          "p": "10",
+          "nota": ""
+         },
+         {
+          "n": "Estiramiento pectoral",
+          "s": "1",
+          "o": "15 segundos por brazo",
+          "p": "10",
+          "nota": ""
+         },
+         {
+          "n": "Estiramiento tríceps",
+          "s": "1",
+          "o": "15 segundos por brazo",
           "p": "10",
           "nota": ""
          }
@@ -631,7 +589,8 @@
      "dia": 6,
      "cardio": "Caminata intensa de entre 20 a 30 minutos."
     }
-   ]
+   ],
+   "rir": 4
   },
   {
    "semana": 2,
@@ -787,8 +746,154 @@
        }
       ]
      }
+    },
+    {
+     "dia": 12,
+     "entreno": {
+      "nombre": "Día 3 - Gimnasio",
+      "bloques": [
+       {
+        "t": "Entrada en calor aeróbica 5 a 10 minutos",
+        "items": [
+         {
+          "n": "Circunducción de hombro",
+          "s": "2",
+          "o": "3 repeticiones adelante y atrás por brazo",
+          "p": "10",
+          "nota": ""
+         },
+         {
+          "n": "Movilidad escapular",
+          "s": "2",
+          "o": "8 repeticiones",
+          "p": "10",
+          "nota": ""
+         },
+         {
+          "n": "Rotaciones de tronco",
+          "s": "2",
+          "o": "4 repeticiones por lado",
+          "p": "10",
+          "nota": ""
+         },
+         {
+          "n": "Movilidad de cadera",
+          "s": "2",
+          "o": "4 repeticiones por lado",
+          "p": "10",
+          "nota": "Hacer el movimiento amplio y controlado"
+         }
+        ]
+       },
+       {
+        "t": "Parte central 1",
+        "items": [
+         {
+          "n": "Prensa",
+          "s": "3",
+          "o": "10 repeticiones",
+          "p": "40",
+          "nota": ""
+         },
+         {
+          "n": "Press militar en máquina",
+          "s": "3",
+          "o": "8 repeticiones",
+          "p": "40",
+          "nota": ""
+         },
+         {
+          "n": "Crunch abdominal",
+          "s": "3",
+          "o": "12 repeticiones",
+          "p": "40",
+          "nota": ""
+         }
+        ]
+       },
+       {
+        "t": "Parte central 2",
+        "items": [
+         {
+          "n": "Vuelo posterior",
+          "s": "3",
+          "o": "12 repeticiones",
+          "p": "40",
+          "nota": ""
+         },
+         {
+          "n": "Remo en máquina",
+          "s": "3",
+          "o": "8 repeticiones",
+          "p": "40",
+          "nota": ""
+         },
+         {
+          "n": "Tríceps en polea",
+          "s": "3",
+          "o": "12 repeticiones",
+          "p": "40",
+          "nota": ""
+         }
+        ]
+       },
+       {
+        "t": "Parte central 3",
+        "items": [
+         {
+          "n": "Press pecho en máquina",
+          "s": "3",
+          "o": "8 repeticiones",
+          "p": "40",
+          "nota": ""
+         },
+         {
+          "n": "Face pull",
+          "s": "3",
+          "o": "12 repeticiones",
+          "p": "40",
+          "nota": ""
+         }
+        ]
+       },
+       {
+        "t": "Elongación final (parado)",
+        "items": [
+         {
+          "n": "Estiramiento cuádriceps",
+          "s": "1",
+          "o": "15 segundos por pierna",
+          "p": "10",
+          "nota": ""
+         },
+         {
+          "n": "Estiramiento gemelos",
+          "s": "1",
+          "o": "15 segundos por pierna",
+          "p": "10",
+          "nota": ""
+         },
+         {
+          "n": "Estiramiento pectoral",
+          "s": "1",
+          "o": "15 segundos por brazo",
+          "p": "10",
+          "nota": ""
+         },
+         {
+          "n": "Estiramiento tríceps",
+          "s": "1",
+          "o": "15 segundos por brazo",
+          "p": "10",
+          "nota": ""
+         }
+        ]
+       }
+      ]
+     }
     }
-   ]
+   ],
+   "rir": 3
   },
   {
    "semana": 3,
@@ -944,8 +1049,154 @@
        }
       ]
      }
+    },
+    {
+     "dia": 19,
+     "entreno": {
+      "nombre": "Día 3 - Gimnasio",
+      "bloques": [
+       {
+        "t": "Entrada en calor aeróbica 5 a 10 minutos",
+        "items": [
+         {
+          "n": "Circunducción de hombro",
+          "s": "2",
+          "o": "3 repeticiones adelante y atrás por brazo",
+          "p": "10",
+          "nota": ""
+         },
+         {
+          "n": "Movilidad escapular",
+          "s": "2",
+          "o": "8 repeticiones",
+          "p": "10",
+          "nota": ""
+         },
+         {
+          "n": "Rotaciones de tronco",
+          "s": "2",
+          "o": "4 repeticiones por lado",
+          "p": "10",
+          "nota": ""
+         },
+         {
+          "n": "Movilidad de cadera",
+          "s": "2",
+          "o": "4 repeticiones por lado",
+          "p": "10",
+          "nota": "Hacer el movimiento amplio y controlado"
+         }
+        ]
+       },
+       {
+        "t": "Parte central 1",
+        "items": [
+         {
+          "n": "Prensa",
+          "s": "3",
+          "o": "10 repeticiones",
+          "p": "40",
+          "nota": ""
+         },
+         {
+          "n": "Press militar en máquina",
+          "s": "3",
+          "o": "8 repeticiones",
+          "p": "40",
+          "nota": ""
+         },
+         {
+          "n": "Crunch abdominal",
+          "s": "3",
+          "o": "12 repeticiones",
+          "p": "40",
+          "nota": ""
+         }
+        ]
+       },
+       {
+        "t": "Parte central 2",
+        "items": [
+         {
+          "n": "Vuelo posterior",
+          "s": "3",
+          "o": "12 repeticiones",
+          "p": "40",
+          "nota": ""
+         },
+         {
+          "n": "Remo en máquina",
+          "s": "3",
+          "o": "8 repeticiones",
+          "p": "40",
+          "nota": ""
+         },
+         {
+          "n": "Tríceps en polea",
+          "s": "3",
+          "o": "12 repeticiones",
+          "p": "40",
+          "nota": ""
+         }
+        ]
+       },
+       {
+        "t": "Parte central 3",
+        "items": [
+         {
+          "n": "Press pecho en máquina",
+          "s": "3",
+          "o": "8 repeticiones",
+          "p": "40",
+          "nota": ""
+         },
+         {
+          "n": "Face pull",
+          "s": "3",
+          "o": "12 repeticiones",
+          "p": "40",
+          "nota": ""
+         }
+        ]
+       },
+       {
+        "t": "Elongación final (parado)",
+        "items": [
+         {
+          "n": "Estiramiento cuádriceps",
+          "s": "1",
+          "o": "15 segundos por pierna",
+          "p": "10",
+          "nota": ""
+         },
+         {
+          "n": "Estiramiento gemelos",
+          "s": "1",
+          "o": "15 segundos por pierna",
+          "p": "10",
+          "nota": ""
+         },
+         {
+          "n": "Estiramiento pectoral",
+          "s": "1",
+          "o": "15 segundos por brazo",
+          "p": "10",
+          "nota": ""
+         },
+         {
+          "n": "Estiramiento tríceps",
+          "s": "1",
+          "o": "15 segundos por brazo",
+          "p": "10",
+          "nota": ""
+         }
+        ]
+       }
+      ]
+     }
     }
-   ]
+   ],
+   "rir": 3
   },
   {
    "semana": 4,
@@ -1101,8 +1352,154 @@
        }
       ]
      }
+    },
+    {
+     "dia": 26,
+     "entreno": {
+      "nombre": "Día 3 - Gimnasio",
+      "bloques": [
+       {
+        "t": "Entrada en calor aeróbica 5 a 10 minutos",
+        "items": [
+         {
+          "n": "Circunducción de hombro",
+          "s": "2",
+          "o": "3 repeticiones adelante y atrás por brazo",
+          "p": "10",
+          "nota": ""
+         },
+         {
+          "n": "Movilidad escapular",
+          "s": "2",
+          "o": "8 repeticiones",
+          "p": "10",
+          "nota": ""
+         },
+         {
+          "n": "Rotaciones de tronco",
+          "s": "2",
+          "o": "4 repeticiones por lado",
+          "p": "10",
+          "nota": ""
+         },
+         {
+          "n": "Movilidad de cadera",
+          "s": "2",
+          "o": "4 repeticiones por lado",
+          "p": "10",
+          "nota": "Hacer el movimiento amplio y controlado"
+         }
+        ]
+       },
+       {
+        "t": "Parte central 1",
+        "items": [
+         {
+          "n": "Prensa",
+          "s": "3",
+          "o": "8 repeticiones",
+          "p": "40",
+          "nota": ""
+         },
+         {
+          "n": "Press militar en máquina",
+          "s": "3",
+          "o": "8 repeticiones",
+          "p": "40",
+          "nota": ""
+         },
+         {
+          "n": "Crunch abdominal",
+          "s": "3",
+          "o": "10 repeticiones",
+          "p": "40",
+          "nota": ""
+         }
+        ]
+       },
+       {
+        "t": "Parte central 2",
+        "items": [
+         {
+          "n": "Vuelo posterior",
+          "s": "3",
+          "o": "10 repeticiones",
+          "p": "40",
+          "nota": ""
+         },
+         {
+          "n": "Remo en máquina",
+          "s": "3",
+          "o": "8 repeticiones",
+          "p": "40",
+          "nota": ""
+         },
+         {
+          "n": "Tríceps en polea",
+          "s": "3",
+          "o": "10 repeticiones",
+          "p": "40",
+          "nota": ""
+         }
+        ]
+       },
+       {
+        "t": "Parte central 3",
+        "items": [
+         {
+          "n": "Press pecho en máquina",
+          "s": "3",
+          "o": "8 repeticiones",
+          "p": "40",
+          "nota": ""
+         },
+         {
+          "n": "Face pull",
+          "s": "3",
+          "o": "10 repeticiones",
+          "p": "40",
+          "nota": ""
+         }
+        ]
+       },
+       {
+        "t": "Elongación final (parado)",
+        "items": [
+         {
+          "n": "Estiramiento cuádriceps",
+          "s": "1",
+          "o": "15 segundos por pierna",
+          "p": "10",
+          "nota": ""
+         },
+         {
+          "n": "Estiramiento gemelos",
+          "s": "1",
+          "o": "15 segundos por pierna",
+          "p": "10",
+          "nota": ""
+         },
+         {
+          "n": "Estiramiento pectoral",
+          "s": "1",
+          "o": "15 segundos por brazo",
+          "p": "10",
+          "nota": ""
+         },
+         {
+          "n": "Estiramiento tríceps",
+          "s": "1",
+          "o": "15 segundos por brazo",
+          "p": "10",
+          "nota": ""
+         }
+        ]
+       }
+      ]
+     }
     }
-   ]
+   ],
+   "rir": 4
   }
  ],
  "videos": {
@@ -1140,6 +1537,13 @@
   "Estiramiento pectoral": "https://youtu.be/5reQDGL1cA4",
   "Estiramiento tríceps": "https://youtu.be/w9VqoLEVe8Y",
   "Apanasana": "https://youtu.be/DzzKlvvf7f4",
+  "Prensa": "https://youtu.be/ddfmGBWmB88",
+  "Press militar en máquina": "https://youtu.be/epNNDB486H4",
+  "Vuelo posterior": "https://youtu.be/Stpq0KwR5iQ",
+  "Remo en máquina": "https://youtu.be/tgio-MKb4P8",
+  "Tríceps en polea": "https://www.youtube.com/watch?v=KQL18Jw9-r4",
+  "Press pecho en máquina": "https://youtu.be/NwxHu5BSiKQ",
+  "Face pull": "https://youtu.be/R1FeK4isaHE",
   "Estiramiento aductor": "https://youtu.be/f838lUrtV4A",
   "Estiramiento angular de la escápula": "https://youtu.be/CF5KevLYANU",
   "Estiramiento escalenos": "https://youtu.be/8rmgNbSvyQw",

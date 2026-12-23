@@ -39,7 +39,7 @@ const ZONAS = [["rodilla", "Rodilla"], ["lumbar", "Zona lumbar"], ["hombro", "Ho
 const WA = t => `${D.wa}?text=${encodeURIComponent(t)}`;
 
 /* lista ordenada de entrenamientos del programa */
-const ENTRENOS = []; P.semanas.forEach(w => w.dias.forEach(d => { if (d.entreno) ENTRENOS.push({semana: w.semana, dia: d.dia, ...d.entreno}); }));
+const ENTRENOS = []; P.semanas.forEach(w => w.dias.forEach(d => { if (d.entreno) ENTRENOS.push({semana: w.semana, rir: w.rir, dia: d.dia, ...d.entreno}); }));
 const PAUSA = (() => { for (const w of P.semanas) for (const d of w.dias) if (d.extra) return d.extra; return null; })();
 const CARDIO = (() => { for (const w of P.semanas) for (const d of w.dias) if (d.cardio) return d.cardio; return null; })();
 const hechos = () => (S.sesiones || []).length;
@@ -104,11 +104,11 @@ function inicio() {
   };
 }
 
-function exCard(it, central) {
+function exCard(it, central, rir) {
   const url = P.videos[it.n];
   const foto = (D.fotos || {})[it.n];
   return `<div class="ex">${foto ? (url ? `<a href="${esc(url)}" target="_blank" rel="noopener" aria-label="Ver video de ${esc(it.n)}"><img src="${foto}" alt=""></a>` : `<img src="${foto}" alt="">`) : `<div></div>`}<div>
-    <b>${esc(it.n)}</b><span class="dosis">${esc(it.s)} × ${esc(it.o)}${it.p ? ` · pausa ${esc(it.p)} s` : ""}</span><br>
+    <b>${esc(it.n)}</b><span class="dosis">${esc(it.s)} × ${esc(it.o)}${it.p ? ` · pausa ${esc(it.p)} s` : ""}${central && rir != null ? ` · RIR ${rir}` : ""}</span><br>
     ${it.nota ? `<span class="mus">${esc(it.nota)}</span><br>` : ""}
     ${url ? `<a class="v" href="${esc(url)}" target="_blank" rel="noopener">▶ Ver video</a>` : ""}</div>
     ${central && !esTiempo(it.o) ? `<div class="kg">${Array.from({length: +it.s || 3}, (_, i) => `<input aria-label="kg serie ${i + 1}" placeholder="kg ${i + 1}" inputmode="decimal" data-ex="${esc(it.n)}" data-s="${i}" value="${esc(((S.tmp || {})[it.n] || [])[i] ?? "")}">`).join("")}</div>` : ""}
@@ -142,8 +142,8 @@ function hoy() {
     $("#app").innerHTML = `<div class="pasos">${partes.map((_, i) => `<i class="${i <= k ? "on" : ""}"></i>`).join("")}</div>
       <div class="paso-k">${esc(e.nombre)} · Parte ${k + 1} de ${partes.length}</div>
       <div class="sec-h" style="margin-top:6px"><h2>${esc(b.t)}</h2></div>
-      ${central ? `<div class="card">Hacé los ejercicios <b>uno tras otro</b> y repetí la vuelta las series indicadas, con la pausa de cada ejercicio.</div>` : ""}
-      ${b.items.map(it => exCard(it, central)).join("")}
+      ${central ? `<div class="card">Hacé los ejercicios <b>uno tras otro</b> y repetí la vuelta las series indicadas, con la pausa de cada ejercicio.${e.rir != null ? `<br><b>Esta semana: RIR ${e.rir}.</b> Elegí un peso con el que termines cada serie sintiendo que te quedan ${e.rir} repeticiones más.` : ""}</div>` : ""}
+      ${b.items.map(it => exCard(it, central, e.rir)).join("")}
       <div class="navp"><button class="btn ghost" id="ant">Atrás</button><button class="btn" id="sig">${k === partes.length - 1 ? "Terminar sesión" : "Siguiente"}</button></div>`;
   }
   document.querySelectorAll("[data-ex]").forEach(i => i.oninput = () => { ((S.tmp ||= {})[i.dataset.ex] ||= [])[+i.dataset.s] = i.value; save(); });

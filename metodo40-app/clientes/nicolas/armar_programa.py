@@ -48,6 +48,30 @@ SEMANAS = [
                                                       "Skipping en el lugar": {"o": "18 segundos"}, "Fondos de tríceps en banco": {"o": "Entre 6 a 8 repeticiones"}, "Vitalizaciones con mancerna": {"o": "8 repeticiones"}})}]},
     {"semana": 4, "dias": [{"dia": 22, "entreno": dia1({})}]},
 ]
+# --- Agregado por Nacho en la app (23/12/2026), no está en Harbiz: se mantiene al actualizar ---
+# Día 3 de gimnasio: reemplaza al Día 3 de la semana 1 y se suma a las semanas 2, 3 y 4.
+def dia3_gym(semana):
+    # Semanas 2 y 3 suben 2 repeticiones en algunos ejercicios (los que llevan r2); semana 4 vuelve a la semana 1.
+    mas = 2 if semana in (2, 3) else 0
+    r = lambda n: f"{n} repeticiones"
+    r2 = lambda n: f"{n + mas} repeticiones"
+    return {"nombre": "Día 3 - Gimnasio", "bloques": [
+        B("Entrada en calor aeróbica 5 a 10 minutos", ("Circunducción de hombro", "2", "3 repeticiones adelante y atrás por brazo", "10"), ("Movilidad escapular", "2", "8 repeticiones", "10"),
+          ("Rotaciones de tronco", "2", "4 repeticiones por lado", "10"), ("Movilidad de cadera", "2", "4 repeticiones por lado", "10", "Hacer el movimiento amplio y controlado")),
+        B("Parte central 1", ("Prensa", "3", r2(8), "40"), ("Press militar en máquina", "3", r(8), "40"), ("Crunch abdominal", "3", r2(10), "40")),
+        B("Parte central 2", ("Vuelo posterior", "3", r2(10), "40"), ("Remo en máquina", "3", r(8), "40"), ("Tríceps en polea", "3", r2(10), "40")),
+        B("Parte central 3", ("Press pecho en máquina", "3", r(8), "40"), ("Face pull", "3", r2(10), "40")),
+        B("Elongación final (parado)", ("Estiramiento cuádriceps", "1", "15 segundos por pierna", "10"), ("Estiramiento gemelos", "1", "15 segundos por pierna", "10"),
+          ("Estiramiento pectoral", "1", "15 segundos por brazo", "10"), ("Estiramiento tríceps", "1", "15 segundos por brazo", "10"))]}
+for w in SEMANAS:
+    n = w["semana"]
+    w["dias"] = [d for d in w["dias"] if not (d.get("entreno") or {}).get("nombre", "").startswith("Día 3")]
+    w["dias"].append({"dia": 5 + 7 * (n - 1), "entreno": dia3_gym(n)})
+    w["dias"].sort(key=lambda d: d["dia"])
+# RIR de las partes centrales por semana (Nacho, 23/12/2026)
+RIR = {1: 4, 2: 3, 3: 3, 4: 4}
+for w in SEMANAS: w["rir"] = RIR[w["semana"]]
+
 VIDEOS = {
  "Circunducción de hombro": "https://youtu.be/2LWFYoBjS5I", "balanceo de pierna frontal": "https://www.youtube.com/watch?v=LuC5h8PdEwk",
  "Sentadilla lateral sin peso": "https://www.youtube.com/watch?v=AhPJmY4v3Z4", "Rotaciones de tronco": "https://youtu.be/8ZhHlY4Aq_Y",
@@ -61,7 +85,10 @@ VIDEOS = {
  "Sentadilla isométrica": "https://youtu.be/ary1hRjEg_s", "Remo al mentón con barra": "https://youtu.be/ZloCEUF7IuA", "Patada lateral con banda": "https://youtu.be/baOr4FFm2Vw",
  "Abdominales bicicleta": "https://youtu.be/KURCyY_ctnI", "Gemelos en Smith": "https://youtu.be/fE2qWf0ptNs", "Estiramiento ECOM": "https://youtu.be/KrD60P5vUlg",
  "Estiramiento cuádriceps": "https://youtu.be/U7PnWGfijZk", "Estiramiento pectoral": "https://youtu.be/5reQDGL1cA4", "Estiramiento tríceps": "https://youtu.be/w9VqoLEVe8Y",
- "Apanasana": "https://youtu.be/DzzKlvvf7f4", "Estiramiento aductor": "https://youtu.be/f838lUrtV4A", "Estiramiento angular de la escápula": "https://youtu.be/CF5KevLYANU",
+ "Apanasana": "https://youtu.be/DzzKlvvf7f4",
+ "Prensa": "https://youtu.be/ddfmGBWmB88", "Press militar en máquina": "https://youtu.be/epNNDB486H4", "Vuelo posterior": "https://youtu.be/Stpq0KwR5iQ",
+ "Remo en máquina": "https://youtu.be/tgio-MKb4P8", "Tríceps en polea": "https://www.youtube.com/watch?v=KQL18Jw9-r4", "Press pecho en máquina": "https://youtu.be/NwxHu5BSiKQ",
+ "Face pull": "https://youtu.be/R1FeK4isaHE", "Estiramiento aductor": "https://youtu.be/f838lUrtV4A", "Estiramiento angular de la escápula": "https://youtu.be/CF5KevLYANU",
  "Estiramiento escalenos": "https://youtu.be/8rmgNbSvyQw", "Estiramiento paravertebrales": "https://youtu.be/Jis9eeV2a40", "Estiramiento glúteo": "https://youtu.be/h8r3IH910Dg",
  "Estiramiento gemelos": "https://youtu.be/bEzz535i95Q",
  "Bird dog": "https://youtu.be/kyNrWqz1iqs", "Curl de bíceps con mancuernas": "https://youtu.be/ToxLEnNgKXA", "Movilidad escapular": "https://youtu.be/kctm9ouv5GU", "Plancha alta": "https://youtu.be/OsO8HdLap-o", "Plancha lateral": "https://youtu.be/bxQgU1eK4dc", "Press francés con mancuernas": "https://youtu.be/bE-34UluKFA", "Remo unilateral con mancuerna": "https://youtu.be/6a1emLHfGYg", "Estiramiento de pose del niño (Child Pose Stretch)": "https://www.youtube.com/watch?v=Y04NwZsuoH4",

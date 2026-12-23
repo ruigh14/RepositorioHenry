@@ -7,6 +7,7 @@ Cada cliente tiene su carpeta con:
 - Foto de cada ejercicio: un cuadro de su video de YouTube, guardado en `clientes/fotos/<id>.jpg` (lo baja `build.py`; necesita img.youtube.com habilitado en el entorno). Si falta alguna foto, el build se frena: así todos los ejercicios tienen foto siempre.
 
 Armar o actualizar: `cd metodo40-app/app && python3 build.py <clave>` → `dist-<clave>/index.html`, y volver a subir ese archivo al mismo artifact (mismo link: los datos del cliente quedan en su celular).
+Cambios que Nacho pide solo para la app (no están en Harbiz) van en `armar_programa.py`, en el bloque "Agregado por Nacho en la app", para que no se pierdan al actualizar desde Harbiz (Nicolás: Día 3 de gimnasio en las 4 semanas y RIR 4-3-3-4).
 La actualización es MANUAL: cuando Nacho dice "actualizá <cliente>", se vuelve a leer el programa en Harbiz (list_programs + get_program con expand, semana por semana), se reescribe `armar_programa.py` y se vuelve a subir.
 
 | Cliente | Programa en Harbiz | Link |
